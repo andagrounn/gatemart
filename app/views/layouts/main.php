@@ -18,7 +18,7 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <?php $cssVersion = @filemtime(dirname(__DIR__, 2) . '/public/assets/css/app.css') ?: 1; ?>
+    <?php $cssVersion = @filemtime(dirname(__DIR__, 3) . '/public/assets/css/app.css') ?: 1; ?>
     <link href="<?= e(url('assets/css/app.css?v=' . $cssVersion)) ?>" rel="stylesheet">
     <meta name="csrf-token" content="<?= e($csrf) ?>">
 </head>
