@@ -6,16 +6,35 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * HTTP-level tests for the live-search enhancement endpoint
- * (GET /api/products). Requires the dev server on localhost:8090.
+ * (GET /api/products). Target the running app - the Docker stack on
+ * localhost:8080 by default, or set TEST_BASE_URL to override.
+ * Skipped (not failed) when no app server is reachable.
  */
 final class SearchApiTest extends TestCase
 {
-    private const BASE = 'http://localhost:8090';
+    private function baseUrl(): string
+    {
+        return rtrim((string) env('TEST_BASE_URL', 'http://localhost:8080'), '/');
+    }
+
+    protected function setUp(): void
+    {
+        $probe = @file_get_contents($this->baseUrl() . '/api/products?page=1', false, stream_context_create([
+            'http' => ['ignore_errors' => true, 'timeout' => 3],
+        ]));
+
+        if ($probe === false) {
+            $this->markTestSkipped(
+                'App server not reachable at ' . $this->baseUrl()
+                . ' - start it (docker compose up -d) or set TEST_BASE_URL.'
+            );
+        }
+    }
 
     private function get(string $path): array
     {
-        $json = file_get_contents(self::BASE . $path, false, stream_context_create([
-            'http' => ['ignore_errors' => true, 'header' => "Accept: application/json\r\n"],
+        $json = file_get_contents($this->baseUrl() . $path, false, stream_context_create([
+            'http' => ['ignore_errors' => true, 'header' => "Accept: application/json\r\n", 'timeout' => 10],
         ]));
 
         $this->assertNotFalse($json, 'API request failed');
