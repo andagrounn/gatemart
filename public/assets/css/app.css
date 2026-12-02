@@ -4,6 +4,15 @@
    pastel product cards. Jamaican green + gold accents.
    ============================================================ */
 
+@font-face {
+    font-family: "Matcha Style";
+    src: url("../fonts/MatchaStyle.otf") format("opentype"),
+         url("../fonts/MatchaStyle.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --gm-cream: #FFF7E8;
     --gm-ink: #1E1A16;
@@ -22,11 +31,15 @@ body {
     font-family: "Rubik", system-ui, -apple-system, sans-serif;
 }
 
-h1, h2, h3, .navbar-brand, .btn, .display-5, .display-6 {
+h2, h3, .navbar-brand, .btn, .display-5, .display-6 {
     font-family: "Baloo 2", "Rubik", system-ui, sans-serif;
 }
 
-h1, .display-5 { font-weight: 800; letter-spacing: -0.5px; }
+h1 {
+    font-family: "Matcha Style", "Baloo 2", "Rubik", system-ui, sans-serif;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
 
 /* ---------- navbar ---------- */
 
@@ -93,9 +106,8 @@ h1, .display-5 { font-weight: 800; letter-spacing: -0.5px; }
 }
 
 .gm-hero h1 {
-    font-weight: 800;
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    line-height: 1.02;
+    font-size: clamp(2.4rem, 5.2vw, 4rem);
+    line-height: 1.08;
     text-transform: uppercase;
 }
 

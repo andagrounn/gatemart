@@ -29,6 +29,8 @@ prepared to explain and modify any part of it during the demonstration.
 | PHPMailer | Authenticated SMTP email | LGPL-2.1 |
 | Dompdf | PDF receipt generation | LGPL-2.1 |
 | PHPUnit (dev only) | Automated tests | BSD-3-Clause |
+| "Matcha Style" font (Khurasan Studio) | H1 display headings | Free for personal & commercial use (per bundled More Info.txt) |
+| "Baloo 2" + "Rubik" (Google Fonts) | Headings and body text | OFL |
 
 No purchased templates or third-party design assets were used.
 
