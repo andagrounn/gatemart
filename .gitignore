@@ -8,3 +8,5 @@ storage/logs/*
 !storage/logs/.gitkeep
 .superpowers/
 .DS_Store
+.phpunit.result.cache
+.devdb/
