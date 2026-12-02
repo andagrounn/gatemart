@@ -36,12 +36,12 @@ vanilla JavaScript + Fetch API · PHPMailer (SMTP) · Dompdf · Docker
 ```bash
 cp .env.example .env               # defaults match docker-compose
 composer install                   # or: php composer.phar install
-docker compose up -d --build       # app :8080, MariaDB :3307, MailHog UI :8025
+docker compose up -d --build       # app :8080, MariaDB :3307, MailHog UI :8026
 docker compose exec -T db mariadb -u gatemart -pgatemart_dev gatemart < database/init.sql
 ```
 
 Open **http://localhost:8080** — mail sent by the app appears in MailHog at
-**http://localhost:8025**.
+**http://localhost:8026**.
 
 ## Quick start (no Docker)
 
