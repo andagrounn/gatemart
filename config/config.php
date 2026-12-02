@@ -59,6 +59,10 @@ function app_config(): array
     if ($config === null) {
         load_env_file(dirname(__DIR__) . '/.env');
 
+        // Delivery cutoffs and "today" must follow community time, not
+        // the server's default (often UTC).
+        date_default_timezone_set((string) env('APP_TIMEZONE', 'America/Jamaica'));
+
         $config = [
             'app' => [
                 'name' => env('APP_NAME', 'GateMart'),

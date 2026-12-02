@@ -20,6 +20,8 @@ use App\Core\Router;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+app_config(); // load .env + set timezone before any clock-dependent logic
+
 \App\Core\ErrorHandler::register();
 
 session_start();
