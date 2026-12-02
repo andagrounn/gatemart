@@ -1,0 +1,78 @@
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3 text-center">Create your account</h1>
+                <p class="text-muted text-center">Residents only — your unit number is where we deliver.</p>
+
+                <form method="post" action="<?= e(url('/register')) ?>" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?= e(\App\Core\Csrf::token()) ?>">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full name</label>
+                        <input type="text" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
+                               id="name" name="name" value="<?= e(old('name')) ?>" required maxlength="100">
+                        <?php if (isset($errors['name'])): ?>
+                            <div class="invalid-feedback"><?= e($errors['name']) ?></div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email address</label>
+                        <input type="email" class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>"
+                               id="email" name="email" value="<?= e(old('email')) ?>" required maxlength="190">
+                        <?php if (isset($errors['email'])): ?>
+                            <div class="invalid-feedback"><?= e($errors['email']) ?></div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <label for="unit_number" class="form-label">Unit number</label>
+                            <input type="text" class="form-control <?= isset($errors['unit_number']) ? 'is-invalid' : '' ?>"
+                                   id="unit_number" name="unit_number" value="<?= e(old('unit_number')) ?>"
+                                   placeholder="e.g. A-12" required maxlength="20">
+                            <?php if (isset($errors['unit_number'])): ?>
+                                <div class="invalid-feedback"><?= e($errors['unit_number']) ?></div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <label for="phone" class="form-label">Phone <span class="text-muted">(optional)</span></label>
+                            <input type="tel" class="form-control <?= isset($errors['phone']) ? 'is-invalid' : '' ?>"
+                                   id="phone" name="phone" value="<?= e(old('phone')) ?>" maxlength="30">
+                            <?php if (isset($errors['phone'])): ?>
+                                <div class="invalid-feedback"><?= e($errors['phone']) ?></div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
+                               id="password" name="password" required minlength="8"
+                               aria-describedby="passwordHelp">
+                        <div id="passwordHelp" class="form-text">At least 8 characters.</div>
+                        <?php if (isset($errors['password'])): ?>
+                            <div class="invalid-feedback"><?= e($errors['password']) ?></div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password_confirm" class="form-label">Confirm password</label>
+                        <input type="password" class="form-control <?= isset($errors['password_confirm']) ? 'is-invalid' : '' ?>"
+                               id="password_confirm" name="password_confirm" required minlength="8">
+                        <?php if (isset($errors['password_confirm'])): ?>
+                            <div class="invalid-feedback"><?= e($errors['password_confirm']) ?></div>
+                        <?php endif; ?>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Create account</button>
+                </form>
+
+                <p class="text-center mt-3 mb-0">
+                    Already registered? <a href="<?= e(url('/login')) ?>">Log in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
