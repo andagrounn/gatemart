@@ -9,6 +9,14 @@ final class OrderRunsTest extends TestCase
 {
     private const TEST_DATE = '2030-01-15'; // far future: never collides with seeds
 
+    protected function setUp(): void
+    {
+        // Keep runs idempotent: clear this test date's orders (items cascade).
+        \App\Core\Database::conn()
+            ->prepare('DELETE FROM orders WHERE delivery_date = ?')
+            ->execute([self::TEST_DATE]);
+    }
+
     public function testCreateStoresRun(): void
     {
         $orderId = Order::create(
@@ -26,19 +34,23 @@ final class OrderRunsTest extends TestCase
         $this->assertSame('15:00', $order['delivery_slot']);
     }
 
-    public function testRunClustersGroupsByBlock(): void
+    private function makeOrder(string $unit, string $slot = '18:00'): int
     {
-        $mk = fn (string $unit) => Order::create(
+        return Order::create(
             3,
             [['product_id' => 20, 'quantity' => 1, 'price' => 200.0]],
             $unit,
             null,
             self::TEST_DATE,
-            '18:00'
+            $slot
         );
-        $mk('A-01');
-        $mk('A-02');
-        $mk('C-09');
+    }
+
+    public function testRunClustersGroupsByBlock(): void
+    {
+        $this->makeOrder('A-01');
+        $this->makeOrder('A-02');
+        $this->makeOrder('C-09');
 
         $clusters = Order::runClusters(self::TEST_DATE, '18:00');
 
@@ -50,15 +62,10 @@ final class OrderRunsTest extends TestCase
 
     public function testBoardCountsShapeAndExclusions(): void
     {
-        $cancelledId = Order::create(
-            2,
-            [['product_id' => 1, 'quantity' => 1, 'price' => 120.0]],
-            'B-05',
-            null,
-            self::TEST_DATE,
-            '11:00'
-        );
-        Order::cancel($cancelledId);
+        $this->makeOrder('A-01');
+        $this->makeOrder('A-02');
+        $this->makeOrder('C-09');
+        Order::cancel($this->makeOrder('B-05', '11:00'));
 
         $counts = Order::boardCounts(self::TEST_DATE);
 
@@ -66,8 +73,7 @@ final class OrderRunsTest extends TestCase
         // Cancelled order must not appear on the board.
         $this->assertArrayNotHasKey('B', $counts['11:00']['blocks']);
         $this->assertSame(0, $counts['11:00']['total']);
-        // The 18:00 orders from the previous test are counted.
-        $this->assertGreaterThanOrEqual(3, $counts['18:00']['total']);
-        $this->assertGreaterThanOrEqual(2, $counts['18:00']['blocks']['A']);
+        $this->assertSame(3, $counts['18:00']['total']);
+        $this->assertSame(['A' => 2, 'C' => 1], $counts['18:00']['blocks']);
     }
 }
