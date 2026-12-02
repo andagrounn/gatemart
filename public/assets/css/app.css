@@ -31,6 +31,9 @@ body {
     font-family: "Rubik", system-ui, -apple-system, sans-serif;
 }
 
+a { color: var(--gm-green); }
+a:hover { color: #146034; }
+
 h2, h3, .navbar-brand, .btn, .display-5, .display-6 {
     font-family: "Baloo 2", "Rubik", system-ui, sans-serif;
 }
@@ -180,9 +183,40 @@ h1 {
 .gm-panel-peach { background: var(--gm-peach); }
 .gm-panel-sky   { background: var(--gm-sky); }
 
+/* ---------- forms ---------- */
+
+.form-control, .form-select {
+    border-radius: 12px;
+    border: 1.5px solid #E8DFC9;
+    background: #FFFDF7;
+    padding: 0.6rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--gm-green);
+    box-shadow: 0 0 0 0.2rem rgba(27, 122, 67, 0.15);
+}
+
+.form-label { font-weight: 600; }
+
+/* ---------- auth pages ---------- */
+
+.gm-auth-card {
+    border: none !important;
+    border-radius: 24px !important;
+    box-shadow: 0 10px 30px rgba(30, 26, 22, 0.1);
+    overflow: hidden;
+}
+
+.gm-auth-art {
+    background: var(--gm-gold);
+}
+
+.gm-auth-art img { max-height: 220px; }
+
 /* ---------- generic card polish ---------- */
 
-.card { border-radius: 16px; }
+.card { border: none; border-radius: 16px; box-shadow: 0 3px 12px rgba(30, 26, 22, 0.06); }
 
 .table-status .badge { min-width: 7rem; }
 

@@ -1,8 +1,9 @@
 <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-3 text-center">Create your account</h1>
+        <div class="card gm-auth-card">
+            <div class="card-body p-4 p-lg-5">
+                <p class="gm-section-tag mb-1 text-center">Join the community store</p>
+                <h1 class="h2 mb-2 text-center">Create Your Account</h1>
                 <p class="text-muted text-center">Residents only — your unit number is where we deliver.</p>
 
                 <form method="post" action="<?= e(url('/register')) ?>" novalidate>
@@ -66,11 +67,13 @@
                         <?php endif; ?>
                     </div>
 
-                    <button type="submit" class="btn btn-success w-100">Create account</button>
+                    <button type="submit" class="btn btn-gm w-100">
+                        Create account <i class="bi bi-arrow-right"></i>
+                    </button>
                 </form>
 
-                <p class="text-center mt-3 mb-0">
-                    Already registered? <a href="<?= e(url('/login')) ?>">Log in</a>
+                <p class="text-center mt-4 mb-0">
+                    Already registered? <a href="<?= e(url('/login')) ?>" class="fw-semibold">Log in</a>
                 </p>
             </div>
         </div>
