@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\OrderController as AdminOrderController;
+use App\Controllers\Admin\RunController as AdminRunController;
 use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\OrderController;
 use App\Controllers\ReceiptController;
@@ -67,6 +68,9 @@ $router->get('/orders/{id}/receipt', [ReceiptController::class, 'download']);
 
 // Admin: dashboard
 $router->get('/admin', [DashboardController::class, 'index']);
+
+// Admin: run manifests
+$router->get('/admin/runs', [AdminRunController::class, 'index']);
 
 // Admin: order management
 $router->get('/admin/orders', [AdminOrderController::class, 'index']);

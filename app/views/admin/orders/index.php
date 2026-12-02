@@ -27,6 +27,7 @@
                     <th scope="col">Order</th>
                     <th scope="col">Customer</th>
                     <th scope="col">Placed</th>
+                    <th scope="col">Run</th>
                     <th scope="col" class="text-end">Items</th>
                     <th scope="col" class="text-end">Total</th>
                     <th scope="col">Status</th>
@@ -39,6 +40,15 @@
                         <td class="fw-semibold">#<?= (int) $order['id'] ?></td>
                         <td><?= e($order['customer_name']) ?></td>
                         <td><?= e(date('M j, g:ia', strtotime($order['created_at']))) ?></td>
+                        <td>
+                            <?php if (!empty($order['delivery_slot'])): ?>
+                                <?= e(date('M j', strtotime($order['delivery_date']))) ?>,
+                                <?= e(\App\Core\DeliveryRuns::slotLabel($order['delivery_slot'])) ?>
+                                <span class="badge text-bg-light"><?= e(\App\Core\DeliveryRuns::blockFromUnit($order['delivery_unit'])) ?></span>
+                            <?php else: ?>
+                                <span class="text-muted">—</span>
+                            <?php endif; ?>
+                        </td>
                         <td class="text-end"><?= (int) $order['item_count'] ?></td>
                         <td class="text-end">$<?= number_format((float) $order['total_amount'], 2) ?></td>
                         <td><?php $status = $order['status']; require dirname(__DIR__, 2) . '/orders/_status.php'; ?></td>

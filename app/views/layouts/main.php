@@ -44,6 +44,7 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/admin')) ?>">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/admin/products')) ?>">Manage Products</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/admin/orders')) ?>">Manage Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= e(url('/admin/runs')) ?>">Run Manifest</a></li>
                 <?php endif; ?>
             </ul>
             <ul class="navbar-nav align-items-lg-center">

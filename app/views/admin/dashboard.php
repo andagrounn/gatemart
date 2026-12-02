@@ -1,5 +1,22 @@
 <h1 class="h3 mb-4">Store dashboard</h1>
 
+<?php
+$nextRun = \App\Core\DeliveryRuns::nextOpenRun(new DateTimeImmutable('now'));
+$nextClusters = \App\Models\Order::runClusters($nextRun['date'], $nextRun['slot']);
+?>
+<div class="alert alert-success d-flex justify-content-between align-items-center flex-wrap gap-2" role="note">
+    <span>
+        <i class="bi bi-truck"></i>
+        Next run: <strong><?= e((new DateTimeImmutable($nextRun['date']))->format('D, M j')) ?>
+        at <?= e(\App\Core\DeliveryRuns::slotLabel($nextRun['slot'])) ?></strong>
+        — <?= (int) $nextClusters['total'] ?> order<?= $nextClusters['total'] === 1 ? '' : 's' ?>
+        in <?= count($nextClusters['blocks']) ?> block<?= count($nextClusters['blocks']) === 1 ? '' : 's' ?>
+    </span>
+    <a class="btn btn-gm btn-sm" href="<?= e(url('/admin/runs?date=' . $nextRun['date'] . '&slot=' . $nextRun['slot'])) ?>">
+        View manifest <i class="bi bi-arrow-right"></i>
+    </a>
+</div>
+
 <div class="row g-3 mb-4">
     <div class="col-sm-4">
         <div class="card text-center shadow-sm h-100">
