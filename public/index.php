@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\AuthController;
+use App\Controllers\CartController;
 use App\Controllers\CatalogController;
 use App\Controllers\HomeController;
 use App\Core\Router;
@@ -32,6 +33,12 @@ $router->post('/logout', [AuthController::class, 'logout']);
 $router->get('/products', [CatalogController::class, 'index']);
 $router->get('/products/{id}', [CatalogController::class, 'show']);
 $router->get('/api/products', [CatalogController::class, 'searchApi']);
+
+// Cart (residents)
+$router->get('/cart', [CartController::class, 'index']);
+$router->post('/cart/add', [CartController::class, 'add']);
+$router->post('/cart/update', [CartController::class, 'update']);
+$router->post('/cart/remove', [CartController::class, 'remove']);
 
 // Admin: product management
 $router->get('/admin/products', [AdminProductController::class, 'index']);
