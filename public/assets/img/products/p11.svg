@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
   <rect width="600" height="450" rx="28" fill="#FFF1D6"/>
   <ellipse cx="300" cy="392" rx="190" ry="26" fill="rgba(0,0,0,0.08)"/>
-    <g stroke="#1E1A16" stroke-width="7" stroke-linejoin="round">
+    <g stroke-width="7" stroke-linejoin="round">
     <path d="M160 322 L300 170 L440 322 Z" fill="#FFC53D"/>
     <path d="M160 322 L440 322 L440 356 L160 356 Z" fill="#F0A500"/>
     <circle cx="300" cy="286" r="18" fill="#F0A500"/>

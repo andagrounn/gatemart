@@ -2,10 +2,10 @@
   <rect width="600" height="450" rx="28" fill="#D6E9F5"/>
   <ellipse cx="300" cy="392" rx="190" ry="26" fill="rgba(0,0,0,0.08)"/>
     <g>
-    <path d="M210 150 Q180 240 190 330 Q195 372 300 372 Q405 372 410 330 Q420 240 390 150 Q360 118 300 118 Q240 118 210 150 Z" fill="#FFF7E8" stroke="#1E1A16" stroke-width="7"/>
-    <path d="M250 120 L260 84 L340 84 L350 120" fill="none" stroke="#1E1A16" stroke-width="7" stroke-linecap="round"/>
-    <rect x="256" y="86" width="88" height="26" rx="10" fill="#B4885A" stroke="#1E1A16" stroke-width="5"/>
-    <rect x="220" y="208" width="160" height="90" rx="14" fill="#FFF7E8" stroke="#1E1A16" stroke-width="6"/>
+    <path d="M210 150 Q180 240 190 330 Q195 372 300 372 Q405 372 410 330 Q420 240 390 150 Q360 118 300 118 Q240 118 210 150 Z" fill="#FFF7E8" stroke-width="7"/>
+    <path d="M250 120 L260 84 L340 84 L350 120" fill="none" stroke-width="7" stroke-linecap="round"/>
+    <rect x="256" y="86" width="88" height="26" rx="10" fill="#B4885A" stroke-width="5"/>
+    <rect x="220" y="208" width="160" height="90" rx="14" fill="#FFF7E8" stroke-width="6"/>
     <text x="300" y="246" font-family="Arial Black, Arial, sans-serif" font-size="26" font-weight="900" text-anchor="middle" fill="#1E1A16">FLOUR</text>
     <text x="300" y="276" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#1B7A43">GATEMART</text>
   </g>

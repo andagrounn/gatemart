@@ -18,6 +18,10 @@ if (!is_dir($outDir)) {
 
 function svgWrap(string $bg, string $body): string
 {
+    // Soft flat style: drop the black outline strokes from the artwork
+    // (colored detail strokes, e.g. green stems, are kept).
+    $body = str_replace(' stroke="#1E1A16"', '', $body);
+
     return <<<SVG
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
   <rect width="600" height="450" rx="28" fill="{$bg}"/>

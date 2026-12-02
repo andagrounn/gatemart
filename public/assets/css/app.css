@@ -45,7 +45,7 @@ h1 {
 
 .navbar.gm-nav {
     background: var(--gm-cream);
-    border-bottom: 3px solid var(--gm-ink);
+    box-shadow: 0 2px 12px rgba(30, 26, 22, 0.08);
 }
 
 .gm-nav .navbar-brand {
@@ -68,20 +68,19 @@ h1 {
 .btn-gm {
     background: var(--gm-gold);
     color: var(--gm-ink);
-    border: 3px solid var(--gm-ink);
+    border: none;
     border-radius: 999px;
     font-weight: 700;
-    padding: 0.5rem 1.4rem;
-    box-shadow: 3px 3px 0 var(--gm-ink);
-    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    padding: 0.55rem 1.5rem;
+    box-shadow: 0 4px 12px rgba(30, 26, 22, 0.15);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
 }
 
 .btn-gm:hover {
     background: var(--gm-orange);
     color: #fff;
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--gm-ink);
-    border-color: var(--gm-ink);
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(30, 26, 22, 0.2);
 }
 
 .btn-gm-green {
@@ -92,15 +91,14 @@ h1 {
 .btn-gm-green:hover { background: #146034; }
 
 .btn-gm-outline {
-    background: transparent;
-    box-shadow: none;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(30, 26, 22, 0.1);
 }
 
 /* ---------- hero ---------- */
 
 .gm-hero {
     background: var(--gm-gold);
-    border: 3px solid var(--gm-ink);
     border-radius: 24px;
     overflow: hidden;
 }
@@ -120,7 +118,7 @@ h1 {
     height: 72px;
     border-radius: 50%;
     background: #fff;
-    border: 3px solid var(--gm-ink);
+    box-shadow: 0 3px 10px rgba(30, 26, 22, 0.1);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -133,16 +131,17 @@ h1 {
 /* ---------- product cards ---------- */
 
 .product-card {
-    border: 3px solid var(--gm-ink) !important;
+    border: none !important;
     border-radius: 20px !important;
     background: #fff;
     overflow: hidden;
+    box-shadow: 0 4px 14px rgba(30, 26, 22, 0.08);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .product-card:hover {
     transform: translateY(-4px);
-    box-shadow: 5px 7px 0 rgba(30, 26, 22, 0.25);
+    box-shadow: 0 10px 24px rgba(30, 26, 22, 0.15);
 }
 
 .product-card img,
@@ -174,7 +173,6 @@ h1 {
 }
 
 .gm-panel {
-    border: 3px solid var(--gm-ink);
     border-radius: 24px;
 }
 
@@ -194,15 +192,16 @@ h1 {
 
 .pagination .page-link {
     color: var(--gm-ink);
-    border: 2px solid var(--gm-ink);
+    border: none;
+    background: #fff;
     margin: 0 3px;
     border-radius: 10px !important;
     font-weight: 600;
+    box-shadow: 0 2px 6px rgba(30, 26, 22, 0.08);
 }
 
 .pagination .page-item.active .page-link {
     background: var(--gm-green);
-    border-color: var(--gm-ink);
     color: #fff;
 }
 

@@ -10,7 +10,7 @@
     <div class="col-md-5">
         <?php $img = product_image_url($product); ?>
         <?php if ($img !== null): ?>
-            <img src="<?= e($img) ?>" class="img-fluid rounded-4 border border-3 border-dark"
+            <img src="<?= e($img) ?>" class="img-fluid rounded-4 shadow-sm"
                  alt="<?= e($product['name']) ?>">
         <?php else: ?>
             <div class="d-flex align-items-center justify-content-center bg-success-subtle rounded" style="height:320px;">

@@ -2,10 +2,10 @@
   <rect width="600" height="450" rx="28" fill="#FFE0C2"/>
   <ellipse cx="300" cy="392" rx="190" ry="26" fill="rgba(0,0,0,0.08)"/>
     <g>
-    <rect x="200" y="120" width="200" height="240" rx="18" fill="#5C3A1E" stroke="#1E1A16" stroke-width="7"/>
-    <ellipse cx="300" cy="124" rx="100" ry="26" fill="#C9CDD1" stroke="#1E1A16" stroke-width="7"/>
-    <ellipse cx="300" cy="124" rx="74" ry="16" fill="#AEB3B8" stroke="#1E1A16" stroke-width="4"/>
-    <rect x="200" y="200" width="200" height="88" fill="#FFF7E8" stroke="#1E1A16" stroke-width="6"/>
+    <rect x="200" y="120" width="200" height="240" rx="18" fill="#5C3A1E" stroke-width="7"/>
+    <ellipse cx="300" cy="124" rx="100" ry="26" fill="#C9CDD1" stroke-width="7"/>
+    <ellipse cx="300" cy="124" rx="74" ry="16" fill="#AEB3B8" stroke-width="4"/>
+    <rect x="200" y="200" width="200" height="88" fill="#FFF7E8" stroke-width="6"/>
     <text x="300" y="238" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="900" text-anchor="middle" fill="#1E1A16">COFFEE</text>
     <text x="300" y="266" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#E85D04">GATEMART</text>
   </g>
