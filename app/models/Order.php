@@ -1,0 +1,155 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use App\Core\Model;
+use RuntimeException;
+
+class Order extends Model
+{
+    public const STATUSES = ['pending', 'confirmed', 'packed', 'out_for_delivery', 'delivered', 'cancelled'];
+
+    /**
+     * Create an order from cart items inside one database transaction:
+     * insert the order, snapshot each line's unit price, and decrement
+     * stock. Any failure (including insufficient stock) rolls the whole
+     * order back.
+     *
+     * @param array $cartItems rows with product_id, quantity, price
+     * @throws RuntimeException when an item exceeds available stock
+     */
+    public static function create(int $userId, array $cartItems, string $unit, ?string $notes): int
+    {
+        if ($cartItems === []) {
+            throw new RuntimeException('The cart is empty.');
+        }
+
+        $db = self::db();
+        $db->beginTransaction();
+
+        try {
+            $total = 0.0;
+            foreach ($cartItems as $item) {
+                $total += round($item['price'] * $item['quantity'], 2);
+            }
+
+            $stmt = $db->prepare(
+                'INSERT INTO orders (user_id, status, delivery_unit, delivery_notes, total_amount)
+                 VALUES (?, ?, ?, ?, ?)'
+            );
+            $stmt->execute([$userId, 'pending', $unit, $notes, $total]);
+            $orderId = (int) $db->lastInsertId();
+
+            $itemStmt = $db->prepare(
+                'INSERT INTO order_items (order_id, product_id, quantity, unit_price, line_total)
+                 VALUES (?, ?, ?, ?, ?)'
+            );
+            // Guarded decrement: affects 0 rows when stock is insufficient.
+            $stockStmt = $db->prepare(
+                'UPDATE products SET stock_qty = stock_qty - ?
+                 WHERE id = ? AND stock_qty >= ?'
+            );
+
+            foreach ($cartItems as $item) {
+                $qty = (int) $item['quantity'];
+                $productId = (int) $item['product_id'];
+
+                $stockStmt->execute([$qty, $productId, $qty]);
+                if ($stockStmt->rowCount() === 0) {
+                    throw new RuntimeException('Not enough stock for one of the items.');
+                }
+
+                $itemStmt->execute([
+                    $orderId,
+                    $productId,
+                    $qty,
+                    $item['price'],
+                    round($item['price'] * $qty, 2),
+                ]);
+            }
+
+            $db->commit();
+
+            return $orderId;
+        } catch (\Throwable $e) {
+            $db->rollBack();
+            throw $e instanceof RuntimeException
+                ? $e
+                : new RuntimeException('The order could not be saved.', 0, $e);
+        }
+    }
+
+    /** One order with its items. No ownership filter - admin use. */
+    public static function find(int $id): ?array
+    {
+        $order = self::fetchOne(
+            'SELECT o.*, u.name AS customer_name, u.email AS customer_email
+             FROM orders o JOIN users u ON u.id = o.user_id
+             WHERE o.id = ?',
+            [$id]
+        );
+
+        if ($order === null) {
+            return null;
+        }
+
+        $order['items'] = self::fetchAll(
+            'SELECT oi.*, p.name AS product_name
+             FROM order_items oi JOIN products p ON p.id = oi.product_id
+             WHERE oi.order_id = ?
+             ORDER BY oi.id',
+            [$id]
+        );
+
+        return $order;
+    }
+
+    /**
+     * One order with items, ONLY if it belongs to the given user.
+     * This is the ownership rule: residents can never load another
+     * resident's order, whatever id they type in the URL.
+     */
+    public static function findForUser(int $id, int $userId): ?array
+    {
+        $order = self::find($id);
+
+        if ($order === null || (int) $order['user_id'] !== $userId) {
+            return null;
+        }
+
+        return $order;
+    }
+
+    public static function forUser(int $userId): array
+    {
+        return self::fetchAll(
+            'SELECT o.*, (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
+             FROM orders o
+             WHERE o.user_id = ?
+             ORDER BY o.created_at DESC',
+            [$userId]
+        );
+    }
+
+    public static function all(array $filters = []): array
+    {
+        $where = '1=1';
+        $params = [];
+
+        if (isset($filters['status']) && in_array($filters['status'], self::STATUSES, true)) {
+            $where = 'o.status = ?';
+            $params[] = $filters['status'];
+        }
+
+        return self::fetchAll(
+            "SELECT o.*, u.name AS customer_name,
+                    (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
+             FROM orders o JOIN users u ON u.id = o.user_id
+             WHERE {$where}
+             ORDER BY o.created_at DESC",
+            $params
+        );
+    }
+}

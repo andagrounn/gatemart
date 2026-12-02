@@ -9,6 +9,7 @@ declare(strict_types=1);
 use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\AuthController;
 use App\Controllers\CartController;
+use App\Controllers\CheckoutController;
 use App\Controllers\CatalogController;
 use App\Controllers\HomeController;
 use App\Core\Router;
@@ -39,6 +40,11 @@ $router->get('/cart', [CartController::class, 'index']);
 $router->post('/cart/add', [CartController::class, 'add']);
 $router->post('/cart/update', [CartController::class, 'update']);
 $router->post('/cart/remove', [CartController::class, 'remove']);
+
+// Checkout (residents)
+$router->get('/checkout', [CheckoutController::class, 'show']);
+$router->post('/checkout', [CheckoutController::class, 'place']);
+$router->get('/orders/{id}/placed', [CheckoutController::class, 'placed']);
 
 // Admin: product management
 $router->get('/admin/products', [AdminProductController::class, 'index']);
