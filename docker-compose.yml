@@ -1,0 +1,41 @@
+services:
+  app:
+    build: ./docker/php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=gatemart
+      - DB_USER=gatemart
+      - DB_PASSWORD=gatemart_dev
+      - SMTP_HOST=mailhog
+      - SMTP_PORT=1025
+      - APP_URL=http://localhost:8080
+      - APP_ENV=development
+    depends_on:
+      - db
+      - mailhog
+
+  db:
+    image: mariadb:11
+    environment:
+      - MARIADB_ROOT_PASSWORD=root_dev
+      - MARIADB_DATABASE=gatemart
+      - MARIADB_USER=gatemart
+      - MARIADB_PASSWORD=gatemart_dev
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "8025:8025"   # web UI
+      - "1025:1025"   # SMTP
+
+volumes:
+  dbdata:
