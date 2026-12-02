@@ -20,6 +20,8 @@ use App\Core\Router;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+\App\Core\ErrorHandler::register();
+
 session_start();
 
 $router = new Router();
