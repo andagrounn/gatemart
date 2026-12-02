@@ -135,4 +135,16 @@ class Product extends Model
     {
         self::execute('UPDATE products SET is_active = 1 WHERE id = ?', [$id]);
     }
+
+    /** Active products at or below the given stock threshold. */
+    public static function lowStock(int $threshold): array
+    {
+        return self::fetchAll(
+            'SELECT p.*, c.name AS category_name
+             FROM products p JOIN categories c ON c.id = p.category_id
+             WHERE p.is_active = 1 AND p.stock_qty <= ?
+             ORDER BY p.stock_qty, p.name',
+            [$threshold]
+        );
+    }
 }

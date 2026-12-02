@@ -6,6 +6,7 @@ declare(strict_types=1);
  * GateMart front controller - every request enters the application here.
  */
 
+use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\OrderController as AdminOrderController;
 use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\OrderController;
@@ -54,6 +55,9 @@ $router->get('/orders', [OrderController::class, 'index']);
 $router->get('/orders/{id}', [OrderController::class, 'show']);
 $router->post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
 $router->get('/orders/{id}/receipt', [ReceiptController::class, 'download']);
+
+// Admin: dashboard
+$router->get('/admin', [DashboardController::class, 'index']);
 
 // Admin: order management
 $router->get('/admin/orders', [AdminOrderController::class, 'index']);

@@ -133,6 +133,24 @@ class Order extends Model
         );
     }
 
+    /** Dashboard aggregates. Revenue excludes cancelled orders. */
+    public static function stats(): array
+    {
+        $row = self::fetchOne(
+            "SELECT COUNT(*) AS total_orders,
+                    COALESCE(SUM(CASE WHEN status <> 'cancelled' THEN total_amount END), 0) AS revenue,
+                    SUM(CASE WHEN status IN ('pending', 'confirmed', 'packed', 'out_for_delivery')
+                        THEN 1 ELSE 0 END) AS pending_deliveries
+             FROM orders"
+        );
+
+        return [
+            'total_orders'       => (int) ($row['total_orders'] ?? 0),
+            'revenue'            => (float) ($row['revenue'] ?? 0),
+            'pending_deliveries' => (int) ($row['pending_deliveries'] ?? 0),
+        ];
+    }
+
     /** Admin: move an order through the fulfilment pipeline. */
     public static function updateStatus(int $id, string $status): void
     {
