@@ -57,6 +57,13 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h2 class="h5 mb-3">Delivery</h2>
+                <?php if (!empty($order['delivery_slot'])): ?>
+                    <p class="mb-1"><i class="bi bi-truck"></i>
+                        <strong><?= e((new DateTimeImmutable($order['delivery_date']))->format('D, M j')) ?>
+                        at <?= e(\App\Core\DeliveryRuns::slotLabel($order['delivery_slot'])) ?></strong>
+                        <span class="badge text-bg-success">Block <?= e(\App\Core\DeliveryRuns::blockFromUnit($order['delivery_unit'])) ?></span>
+                    </p>
+                <?php endif; ?>
                 <p class="mb-1"><i class="bi bi-house-door"></i> Unit <strong><?= e($order['delivery_unit']) ?></strong></p>
                 <?php if (!empty($order['delivery_notes'])): ?>
                     <p class="text-muted mb-1"><i class="bi bi-chat-left-text"></i> <?= e($order['delivery_notes']) ?></p>

@@ -199,6 +199,37 @@ h1 {
 
 .form-label { font-weight: 600; }
 
+/* ---------- delivery run slot cards ---------- */
+
+.gm-slot-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(30, 26, 22, 0.08);
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+}
+
+.gm-slot-card:hover { transform: translateY(-2px); }
+
+.btn-check:checked + .gm-slot-card {
+    background: var(--gm-green-soft);
+    box-shadow: 0 0 0 3px var(--gm-green), 0 4px 12px rgba(27, 122, 67, 0.2);
+}
+
+.gm-slot-time {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.gm-slot-closes { font-size: 0.8rem; color: var(--gm-orange); font-weight: 600; }
+
+.gm-slot-count { font-size: 0.85rem; color: var(--gm-green); font-weight: 600; }
+
 /* ---------- auth pages ---------- */
 
 .gm-auth-card {

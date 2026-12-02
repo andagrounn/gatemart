@@ -35,6 +35,11 @@
                 <strong>Deliver to</strong><br>
                 <?= e($order['customer_name']) ?><br>
                 Unit <?= e($order['delivery_unit']) ?>
+                <?php if (!empty($order['delivery_slot'])): ?>
+                    <br><span class="muted">Run: <?= e((new DateTimeImmutable($order['delivery_date']))->format('M j')) ?>,
+                    <?= e(\App\Core\DeliveryRuns::slotLabel($order['delivery_slot'])) ?>
+                    (Block <?= e(\App\Core\DeliveryRuns::blockFromUnit($order['delivery_unit'])) ?>)</span>
+                <?php endif; ?>
             </td>
         </tr>
     </table>

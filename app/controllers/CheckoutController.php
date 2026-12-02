@@ -8,6 +8,7 @@ use App\Core\Auth;
 use App\Core\Cart;
 use App\Core\Controller;
 use App\Core\Csrf;
+use App\Core\DeliveryRuns;
 use App\Core\Mailer;
 use App\Core\Validator;
 use App\Models\Order;
@@ -23,13 +24,26 @@ class CheckoutController extends Controller
             redirect('/products');
         }
 
-        $this->render('checkout/index', [
-            'title'  => 'Checkout',
-            'items'  => Cart::items(),
-            'total'  => Cart::total(),
-            'unit'   => Auth::user()['unit_number'] ?? '',
-            'errors' => [],
-        ]);
+        $this->render('checkout/index', $this->viewData([]));
+    }
+
+    /** Shared view data: cart summary + live run cards. */
+    private function viewData(array $errors): array
+    {
+        $now = new \DateTimeImmutable('now');
+        $openRuns = DeliveryRuns::openRuns($now);
+
+        return [
+            'title'       => 'Checkout',
+            'items'       => Cart::items(),
+            'total'       => Cart::total(),
+            'unit'        => old('delivery_unit', (string) (Auth::user()['unit_number'] ?? '')),
+            'errors'      => $errors,
+            'openRuns'    => $openRuns,
+            'now'         => $now,
+            'boardCounts' => Order::boardCounts($openRuns[0]['date']),
+            'viewerBlock' => DeliveryRuns::blockFromUnit(Auth::user()['unit_number'] ?? null),
+        ];
     }
 
     public function place(): void
@@ -48,15 +62,25 @@ class CheckoutController extends Controller
             'delivery_notes' => ['max:255'],
         ]);
 
+        // The chosen run must be one of the currently open runs - a slot
+        // that closed mid-checkout (or a forged value) is rejected here.
+        $now = new \DateTimeImmutable('now');
+        $chosenDate = (string) ($_POST['delivery_date'] ?? '');
+        $chosenSlot = (string) ($_POST['delivery_slot'] ?? '');
+        $isOpenRun = false;
+        foreach (DeliveryRuns::openRuns($now) as $run) {
+            if ($run['date'] === $chosenDate && $run['slot'] === $chosenSlot) {
+                $isOpenRun = true;
+                break;
+            }
+        }
+        if (!$isOpenRun) {
+            $errors['delivery_slot'] = 'That delivery run just closed — please pick another run.';
+        }
+
         if ($errors !== []) {
             flash_old($_POST);
-            $this->render('checkout/index', [
-                'title'  => 'Checkout',
-                'items'  => $items,
-                'total'  => Cart::total(),
-                'unit'   => $_POST['delivery_unit'] ?? '',
-                'errors' => $errors,
-            ]);
+            $this->render('checkout/index', $this->viewData($errors));
 
             return;
         }
@@ -72,7 +96,9 @@ class CheckoutController extends Controller
                 Auth::id(),
                 $cartItems,
                 trim((string) $_POST['delivery_unit']),
-                trim((string) ($_POST['delivery_notes'] ?? '')) ?: null
+                trim((string) ($_POST['delivery_notes'] ?? '')) ?: null,
+                $chosenDate,
+                $chosenSlot
             );
         } catch (\RuntimeException $e) {
             flash('error', $e->getMessage());
@@ -125,6 +151,12 @@ class CheckoutController extends Controller
             '<h2>Thanks for your order, ' . e($order['customer_name']) . '!</h2>'
             . '<p>Order <strong>#' . $orderId . '</strong> is confirmed and will be delivered to unit '
             . '<strong>' . e($order['delivery_unit']) . '</strong>.</p>'
+            . (!empty($order['delivery_slot'])
+                ? '<p>Delivery run: <strong>'
+                    . e((new \DateTimeImmutable($order['delivery_date']))->format('D, M j')) . ' at '
+                    . e(DeliveryRuns::slotLabel($order['delivery_slot'])) . '</strong> — your order rides with the Block '
+                    . e(DeliveryRuns::blockFromUnit($order['delivery_unit'])) . ' cluster.</p>'
+                : '')
             . '<table border="0" cellpadding="6" style="border-collapse:collapse">'
             . '<tr><th align="left">Item</th><th>Qty</th><th align="right">Total</th></tr>'
             . $rows

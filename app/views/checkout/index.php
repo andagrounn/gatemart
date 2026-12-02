@@ -8,6 +8,8 @@
                 <form method="post" action="<?= e(url('/checkout')) ?>" novalidate>
                     <input type="hidden" name="csrf_token" value="<?= e(\App\Core\Csrf::token()) ?>">
 
+                    <?php require __DIR__ . '/_slots.php'; ?>
+
                     <div class="mb-3">
                         <label for="delivery_unit" class="form-label">Deliver to unit</label>
                         <input type="text" class="form-control <?= isset($errors['delivery_unit']) ? 'is-invalid' : '' ?>"
