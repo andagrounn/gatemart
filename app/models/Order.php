@@ -133,6 +133,51 @@ class Order extends Model
         );
     }
 
+    /** Admin: move an order through the fulfilment pipeline. */
+    public static function updateStatus(int $id, string $status): void
+    {
+        if (!in_array($status, self::STATUSES, true)) {
+            throw new \InvalidArgumentException('Unknown order status.');
+        }
+
+        self::execute('UPDATE orders SET status = ? WHERE id = ?', [$status, $id]);
+    }
+
+    /**
+     * Cancel a pending order and restore its stock, atomically.
+     * Only pending orders can be cancelled - once packing starts the
+     * resident needs to contact the store.
+     */
+    public static function cancel(int $id): void
+    {
+        $db = self::db();
+        $db->beginTransaction();
+
+        try {
+            $stmt = $db->prepare(
+                "UPDATE orders SET status = 'cancelled' WHERE id = ? AND status = 'pending'"
+            );
+            $stmt->execute([$id]);
+
+            if ($stmt->rowCount() === 0) {
+                throw new RuntimeException('Only pending orders can be cancelled.');
+            }
+
+            $restore = $db->prepare(
+                'UPDATE products p
+                 JOIN order_items oi ON oi.product_id = p.id
+                 SET p.stock_qty = p.stock_qty + oi.quantity
+                 WHERE oi.order_id = ?'
+            );
+            $restore->execute([$id]);
+
+            $db->commit();
+        } catch (\Throwable $e) {
+            $db->rollBack();
+            throw $e;
+        }
+    }
+
     public static function all(array $filters = []): array
     {
         $where = '1=1';

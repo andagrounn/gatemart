@@ -6,7 +6,9 @@ declare(strict_types=1);
  * GateMart front controller - every request enters the application here.
  */
 
+use App\Controllers\Admin\OrderController as AdminOrderController;
 use App\Controllers\Admin\ProductController as AdminProductController;
+use App\Controllers\OrderController;
 use App\Controllers\AuthController;
 use App\Controllers\CartController;
 use App\Controllers\CheckoutController;
@@ -45,6 +47,16 @@ $router->post('/cart/remove', [CartController::class, 'remove']);
 $router->get('/checkout', [CheckoutController::class, 'show']);
 $router->post('/checkout', [CheckoutController::class, 'place']);
 $router->get('/orders/{id}/placed', [CheckoutController::class, 'placed']);
+
+// Orders (residents - ownership enforced in controller)
+$router->get('/orders', [OrderController::class, 'index']);
+$router->get('/orders/{id}', [OrderController::class, 'show']);
+$router->post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
+
+// Admin: order management
+$router->get('/admin/orders', [AdminOrderController::class, 'index']);
+$router->get('/admin/orders/{id}', [AdminOrderController::class, 'show']);
+$router->post('/admin/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
 
 // Admin: product management
 $router->get('/admin/products', [AdminProductController::class, 'index']);
