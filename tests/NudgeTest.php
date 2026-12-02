@@ -74,7 +74,7 @@ final class NudgeTest extends TestCase
         [, $body] = $this->curl('/products');
 
         $this->assertStringContainsString('gm-nudge', $body);
-        $this->assertMatchesRegularExpression('/make (today|tomorrow)/i', $body);
+        $this->assertMatchesRegularExpression('/make\s*<strong>(today|tomorrow)/i', $body);
 
         // Clean up so later tests see an empty cart.
         $this->curl('/cart/remove', [
