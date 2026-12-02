@@ -60,6 +60,41 @@ final class OrderAuthTest extends TestCase
         Order::updateStatus(2, 'teleported');
     }
 
+    public function testAdminCancelViaStatusRestoresStock(): void
+    {
+        $orderId = Order::create(
+            3,
+            [['product_id' => 17, 'quantity' => 3, 'price' => 750.0]],
+            'C-07',
+            null
+        );
+        $stockAfterOrder = $this->stockOf(17);
+
+        // Admin cancelling through the status pipeline must restore stock
+        // exactly like a resident cancellation does.
+        Order::updateStatus($orderId, 'cancelled');
+
+        $this->assertSame('cancelled', Order::find($orderId)['status']);
+        $this->assertSame($stockAfterOrder + 3, $this->stockOf(17));
+    }
+
+    public function testCancelledStatusTwiceDoesNotDoubleRestore(): void
+    {
+        $orderId = Order::create(
+            3,
+            [['product_id' => 19, 'quantity' => 2, 'price' => 320.0]],
+            'C-07',
+            null
+        );
+
+        Order::updateStatus($orderId, 'cancelled');
+        $stockAfterCancel = $this->stockOf(19);
+
+        Order::updateStatus($orderId, 'cancelled'); // idempotent
+
+        $this->assertSame($stockAfterCancel, $this->stockOf(19));
+    }
+
     private function stockOf(int $productId): int
     {
         $stmt = Database::conn()->prepare('SELECT stock_qty FROM products WHERE id = ?');

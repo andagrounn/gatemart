@@ -151,14 +151,48 @@ class Order extends Model
         ];
     }
 
-    /** Admin: move an order through the fulfilment pipeline. */
+    /**
+     * Admin: move an order through the fulfilment pipeline.
+     * Cancelling through here restores stock exactly like a resident
+     * cancellation - the guarded WHERE keeps it idempotent so stock can
+     * never be restored twice.
+     */
     public static function updateStatus(int $id, string $status): void
     {
         if (!in_array($status, self::STATUSES, true)) {
             throw new \InvalidArgumentException('Unknown order status.');
         }
 
-        self::execute('UPDATE orders SET status = ? WHERE id = ?', [$status, $id]);
+        if ($status !== 'cancelled') {
+            self::execute('UPDATE orders SET status = ? WHERE id = ?', [$status, $id]);
+
+            return;
+        }
+
+        $db = self::db();
+        $db->beginTransaction();
+
+        try {
+            $stmt = $db->prepare(
+                "UPDATE orders SET status = 'cancelled' WHERE id = ? AND status <> 'cancelled'"
+            );
+            $stmt->execute([$id]);
+
+            if ($stmt->rowCount() > 0) {
+                $restore = $db->prepare(
+                    'UPDATE products p
+                     JOIN order_items oi ON oi.product_id = p.id
+                     SET p.stock_qty = p.stock_qty + oi.quantity
+                     WHERE oi.order_id = ?'
+                );
+                $restore->execute([$id]);
+            }
+
+            $db->commit();
+        } catch (\Throwable $e) {
+            $db->rollBack();
+            throw $e;
+        }
     }
 
     /**
