@@ -1,0 +1,18 @@
+/* GateMart custom styles - small touches on top of Bootstrap */
+
+.product-card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+.product-card .card-title {
+    min-height: 2.5rem;
+}
+
+#cart-badge:empty {
+    display: none;
+}
+
+.table-status .badge {
+    min-width: 7rem;
+}
