@@ -9,6 +9,7 @@ declare(strict_types=1);
 use App\Controllers\Admin\OrderController as AdminOrderController;
 use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\OrderController;
+use App\Controllers\ReceiptController;
 use App\Controllers\AuthController;
 use App\Controllers\CartController;
 use App\Controllers\CheckoutController;
@@ -52,6 +53,7 @@ $router->get('/orders/{id}/placed', [CheckoutController::class, 'placed']);
 $router->get('/orders', [OrderController::class, 'index']);
 $router->get('/orders/{id}', [OrderController::class, 'show']);
 $router->post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
+$router->get('/orders/{id}/receipt', [ReceiptController::class, 'download']);
 
 // Admin: order management
 $router->get('/admin/orders', [AdminOrderController::class, 'index']);
