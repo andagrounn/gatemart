@@ -75,6 +75,10 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
 </nav>
 
 <main class="container py-4 flex-grow-1">
+    <?php if ($user && !$isAdmin && $cartCount > 0): ?>
+        <?php require dirname(__DIR__) . '/partials/nudge.php'; ?>
+    <?php endif; ?>
+
     <?php foreach (flash_messages() as $msg): ?>
         <div class="alert alert-<?= $msg['type'] === 'error' ? 'danger' : e($msg['type']) ?> alert-dismissible fade show" role="alert">
             <?= e($msg['message']) ?>
