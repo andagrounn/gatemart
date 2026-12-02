@@ -8,8 +8,9 @@
 
 <div class="row g-4">
     <div class="col-md-5">
-        <?php if (!empty($product['image_filename'])): ?>
-            <img src="<?= e(url('uploads/' . $product['image_filename'])) ?>" class="img-fluid rounded shadow-sm"
+        <?php $img = product_image_url($product); ?>
+        <?php if ($img !== null): ?>
+            <img src="<?= e($img) ?>" class="img-fluid rounded-4 border border-3 border-dark"
                  alt="<?= e($product['name']) ?>">
         <?php else: ?>
             <div class="d-flex align-items-center justify-content-center bg-success-subtle rounded" style="height:320px;">

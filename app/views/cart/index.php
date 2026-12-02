@@ -24,8 +24,9 @@
                         <?php foreach ($items as $item): ?>
                             <tr data-product-row="<?= (int) $item['product_id'] ?>">
                                 <td>
-                                    <?php if (!empty($item['image'])): ?>
-                                        <img src="<?= e(url('uploads/' . $item['image'])) ?>" alt=""
+                                    <?php $img = product_image_url(['id' => $item['product_id'], 'image_filename' => $item['image']]); ?>
+                                    <?php if ($img !== null): ?>
+                                        <img src="<?= e($img) ?>" alt=""
                                              width="40" height="40" class="rounded me-2 object-fit-cover">
                                     <?php endif; ?>
                                     <?= e($item['name']) ?>

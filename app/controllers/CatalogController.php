@@ -90,7 +90,7 @@ class CatalogController extends Controller
                 'price'         => (float) $p['price'],
                 'stock_qty'     => (int) $p['stock_qty'],
                 'category_name' => $p['category_name'] ?? '',
-                'image'         => $p['image_filename'] ? url('uploads/' . $p['image_filename']) : null,
+                'image'         => product_image_url($p),
                 'url'           => url('/products/' . (int) $p['id']),
             ], $result['items']),
             'total' => $result['total'],

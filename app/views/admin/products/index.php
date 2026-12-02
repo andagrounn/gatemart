@@ -27,8 +27,9 @@
                 <?php foreach ($products as $product): ?>
                     <tr class="<?= (int) $product['is_active'] ? '' : 'table-secondary' ?>">
                         <td>
-                            <?php if (!empty($product['image_filename'])): ?>
-                                <img src="<?= e(url('uploads/' . $product['image_filename'])) ?>"
+                            <?php $img = product_image_url($product); ?>
+                            <?php if ($img !== null): ?>
+                                <img src="<?= e($img) ?>"
                                      alt="" width="40" height="40" class="rounded me-2 object-fit-cover">
                             <?php endif; ?>
                             <?= e($product['name']) ?>

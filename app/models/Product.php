@@ -136,6 +136,29 @@ class Product extends Model
         self::execute('UPDATE products SET is_active = 1 WHERE id = ?', [$id]);
     }
 
+    /** A hand-picked set of active products for the home page. */
+    public static function featured(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+
+        $rows = self::fetchAll(
+            "SELECT p.*, c.name AS category_name
+             FROM products p JOIN categories c ON c.id = p.category_id
+             WHERE p.is_active = 1 AND p.id IN ({$placeholders})",
+            array_map('intval', $ids)
+        );
+
+        // Keep the curated order.
+        usort($rows, static fn (array $a, array $b): int =>
+            array_search((int) $a['id'], $ids, true) <=> array_search((int) $b['id'], $ids, true));
+
+        return $rows;
+    }
+
     /** Active products at or below the given stock threshold. */
     public static function lowStock(int $threshold): array
     {

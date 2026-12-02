@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <rect width="600" height="450" rx="28" fill="#D6E9F5"/>
+  <ellipse cx="300" cy="392" rx="190" ry="26" fill="rgba(0,0,0,0.08)"/>
+    <g>
+    <path d="M216 170 L300 134 L384 170 L384 360 Q384 376 368 376 L232 376 Q216 376 216 360 Z" fill="#FFFFFF" stroke="#1E1A16" stroke-width="7"/>
+    <path d="M216 170 L300 134 L384 170 L300 196 Z" fill="#FFF7E8" stroke="#1E1A16" stroke-width="6"/>
+    <rect x="238" y="226" width="124" height="92" rx="14" fill="#FFF7E8" stroke="#1E1A16" stroke-width="6"/>
+    <text x="300" y="264" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" text-anchor="middle" fill="#1E1A16">MILK</text>
+    <text x="300" y="296" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B7A43">GATEMART</text>
+  </g>
+</svg>

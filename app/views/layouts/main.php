@@ -15,12 +15,15 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"
           integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="<?= e(url('assets/css/app.css')) ?>" rel="stylesheet">
     <meta name="csrf-token" content="<?= e($csrf) ?>">
 </head>
-<body class="d-flex flex-column min-vh-100 bg-light">
+<body class="d-flex flex-column min-vh-100">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+<nav class="navbar navbar-expand-lg gm-nav">
     <div class="container">
         <a class="navbar-brand fw-bold" href="<?= e(url('/')) ?>">
             <i class="bi bi-shop"></i> <?= $appName ?>
@@ -51,17 +54,17 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
                     </li>
                 <?php endif; ?>
                 <?php if ($user): ?>
-                    <li class="nav-item"><span class="navbar-text me-2">Hi, <?= e($user['name']) ?></span></li>
+                    <li class="nav-item"><span class="navbar-text me-2 fw-semibold">Hi, <?= e($user['name']) ?></span></li>
                     <li class="nav-item">
                         <form method="post" action="<?= e(url('/logout')) ?>" class="d-inline">
                             <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                            <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+                            <button type="submit" class="btn btn-gm btn-gm-outline btn-sm">Log out</button>
                         </form>
                     </li>
                 <?php else: ?>
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/login')) ?>">Log in</a></li>
                     <li class="nav-item">
-                        <a class="btn btn-warning btn-sm ms-lg-2" href="<?= e(url('/register')) ?>">Register</a>
+                        <a class="btn btn-gm btn-sm ms-lg-2" href="<?= e(url('/register')) ?>">Register</a>
                     </li>
                 <?php endif; ?>
             </ul>
@@ -80,9 +83,10 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
     <?= $content ?>
 </main>
 
-<footer class="bg-dark text-light py-3 mt-auto">
-    <div class="container d-flex flex-wrap justify-content-between">
-        <span><?= $appName ?> — your community store, delivered to your gate.</span>
+<footer class="gm-footer py-4 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="gm-footer-brand"><i class="bi bi-shop"></i> <?= $appName ?></span>
+        <span>Your community store — fresh, local, delivered to your gate.</span>
         <span class="text-secondary">CS334 Applied Web Programming</span>
     </div>
 </footer>

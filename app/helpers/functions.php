@@ -68,3 +68,22 @@ function clear_old(): void
 {
     unset($_SESSION['_old']);
 }
+
+/**
+ * Image URL for a product row: an admin-uploaded image wins, otherwise
+ * the bundled demo illustration for seeded products, otherwise null
+ * (views fall back to an icon placeholder).
+ */
+function product_image_url(array $product): ?string
+{
+    if (!empty($product['image_filename'])) {
+        return url('uploads/' . $product['image_filename']);
+    }
+
+    $id = (int) ($product['id'] ?? 0);
+    if ($id > 0 && is_file(dirname(__DIR__, 2) . "/public/assets/img/products/p{$id}.svg")) {
+        return url("assets/img/products/p{$id}.svg");
+    }
+
+    return null;
+}

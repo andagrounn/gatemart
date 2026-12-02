@@ -1,18 +1,211 @@
-/* GateMart custom styles - small touches on top of Bootstrap */
+/* ============================================================
+   GateMart theme — warm, playful grocery brand
+   Cream background, chunky display type, bold outlines,
+   pastel product cards. Jamaican green + gold accents.
+   ============================================================ */
 
-.product-card img {
-    height: 180px;
+:root {
+    --gm-cream: #FFF7E8;
+    --gm-ink: #1E1A16;
+    --gm-green: #1B7A43;
+    --gm-green-soft: #DCEFD8;
+    --gm-gold: #FFC53D;
+    --gm-orange: #F77F00;
+    --gm-peach: #FFE0C2;
+    --gm-sky: #D6E9F5;
+    --gm-butter: #FFE8A3;
+}
+
+body {
+    background: var(--gm-cream) !important;
+    color: var(--gm-ink);
+    font-family: "Rubik", system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, .navbar-brand, .btn, .display-5, .display-6 {
+    font-family: "Baloo 2", "Rubik", system-ui, sans-serif;
+}
+
+h1, .display-5 { font-weight: 800; letter-spacing: -0.5px; }
+
+/* ---------- navbar ---------- */
+
+.navbar.gm-nav {
+    background: var(--gm-cream);
+    border-bottom: 3px solid var(--gm-ink);
+}
+
+.gm-nav .navbar-brand {
+    color: var(--gm-ink);
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.gm-nav .navbar-brand i { color: var(--gm-green); }
+
+.gm-nav .nav-link {
+    color: var(--gm-ink);
+    font-weight: 600;
+}
+
+.gm-nav .nav-link:hover { color: var(--gm-green); }
+
+/* ---------- buttons ---------- */
+
+.btn-gm {
+    background: var(--gm-gold);
+    color: var(--gm-ink);
+    border: 3px solid var(--gm-ink);
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 0.5rem 1.4rem;
+    box-shadow: 3px 3px 0 var(--gm-ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-gm:hover {
+    background: var(--gm-orange);
+    color: #fff;
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--gm-ink);
+    border-color: var(--gm-ink);
+}
+
+.btn-gm-green {
+    background: var(--gm-green);
+    color: #fff;
+}
+
+.btn-gm-green:hover { background: #146034; }
+
+.btn-gm-outline {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* ---------- hero ---------- */
+
+.gm-hero {
+    background: var(--gm-gold);
+    border: 3px solid var(--gm-ink);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.gm-hero h1 {
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+}
+
+.gm-hero .gm-hero-art img { max-height: 340px; }
+
+/* ---------- feature strip ---------- */
+
+.gm-feature .gm-feature-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--gm-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--gm-green);
+}
+
+.gm-feature small { font-weight: 600; }
+
+/* ---------- product cards ---------- */
+
+.product-card {
+    border: 3px solid var(--gm-ink) !important;
+    border-radius: 20px !important;
+    background: #fff;
+    overflow: hidden;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 5px 7px 0 rgba(30, 26, 22, 0.25);
+}
+
+.product-card img,
+.product-card .gm-card-art {
+    height: 190px;
     object-fit: cover;
+    width: 100%;
+    background: var(--gm-butter);
 }
 
-.product-card .card-title {
-    min-height: 2.5rem;
+.product-card .card-title a { font-weight: 700; }
+
+.product-card .gm-price {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--gm-green);
 }
 
-#cart-badge:empty {
-    display: none;
+/* ---------- section shells ---------- */
+
+.gm-section-tag {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gm-orange);
+    font-size: 0.85rem;
 }
 
-.table-status .badge {
-    min-width: 7rem;
+.gm-panel {
+    border: 3px solid var(--gm-ink);
+    border-radius: 24px;
+}
+
+.gm-panel-green { background: var(--gm-green-soft); }
+.gm-panel-peach { background: var(--gm-peach); }
+.gm-panel-sky   { background: var(--gm-sky); }
+
+/* ---------- generic card polish ---------- */
+
+.card { border-radius: 16px; }
+
+.table-status .badge { min-width: 7rem; }
+
+#cart-badge:empty { display: none; }
+
+/* ---------- pagination ---------- */
+
+.pagination .page-link {
+    color: var(--gm-ink);
+    border: 2px solid var(--gm-ink);
+    margin: 0 3px;
+    border-radius: 10px !important;
+    font-weight: 600;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--gm-green);
+    border-color: var(--gm-ink);
+    color: #fff;
+}
+
+.pagination .page-link:hover { background: var(--gm-butter); color: var(--gm-ink); }
+
+/* ---------- footer ---------- */
+
+.gm-footer {
+    background: var(--gm-ink);
+    color: var(--gm-cream);
+}
+
+.gm-footer .gm-footer-brand {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--gm-gold);
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <rect width="600" height="450" rx="28" fill="#D6E9F5"/>
+  <ellipse cx="300" cy="392" rx="190" ry="26" fill="rgba(0,0,0,0.08)"/>
+    <g>
+    <rect x="262" y="64" width="76" height="44" rx="10" fill="#1E6FA8" stroke="#1E1A16" stroke-width="6"/>
+    <path d="M262 108 L338 108 L368 176 L368 344 Q368 372 340 372 L260 372 Q232 372 232 344 L232 176 Z" fill="#FFFFFF" stroke="#1E1A16" stroke-width="7"/>
+    <rect x="244" y="208" width="112" height="92" rx="14" fill="#FFF7E8" stroke="#1E1A16" stroke-width="6"/>
+    <text x="300" y="246" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" text-anchor="middle" fill="#1E1A16">BLEACH</text>
+    <text x="300" y="276" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#E85D04">GATEMART</text>
+  </g>
+</svg>
