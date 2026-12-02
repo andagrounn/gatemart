@@ -14,6 +14,7 @@ use App\Controllers\ReceiptController;
 use App\Controllers\AuthController;
 use App\Controllers\CartController;
 use App\Controllers\CheckoutController;
+use App\Controllers\DeliveryBoardController;
 use App\Controllers\CatalogController;
 use App\Controllers\HomeController;
 use App\Core\Router;
@@ -53,6 +54,10 @@ $router->post('/cart/remove', [CartController::class, 'remove']);
 $router->get('/checkout', [CheckoutController::class, 'show']);
 $router->post('/checkout', [CheckoutController::class, 'place']);
 $router->get('/orders/{id}/placed', [CheckoutController::class, 'placed']);
+
+// Delivery board (logged-in residents; counts only, no private data)
+$router->get('/delivery-board', [DeliveryBoardController::class, 'index']);
+$router->get('/api/delivery-board', [DeliveryBoardController::class, 'api']);
 
 // Orders (residents - ownership enforced in controller)
 $router->get('/orders', [OrderController::class, 'index']);

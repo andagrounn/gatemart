@@ -37,6 +37,7 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="<?= e(url('/products')) ?>">Shop</a></li>
                 <?php if ($user && !$isAdmin): ?>
+                    <li class="nav-item"><a class="nav-link" href="<?= e(url('/delivery-board')) ?>"><i class="bi bi-truck"></i> Delivery Board</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/orders')) ?>">My Orders</a></li>
                 <?php endif; ?>
                 <?php if ($isAdmin): ?>
