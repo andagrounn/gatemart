@@ -6,6 +6,7 @@ declare(strict_types=1);
  * GateMart front controller - every request enters the application here.
  */
 
+use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\AuthController;
 use App\Controllers\CatalogController;
 use App\Controllers\HomeController;
@@ -31,5 +32,14 @@ $router->post('/logout', [AuthController::class, 'logout']);
 $router->get('/products', [CatalogController::class, 'index']);
 $router->get('/products/{id}', [CatalogController::class, 'show']);
 $router->get('/api/products', [CatalogController::class, 'searchApi']);
+
+// Admin: product management
+$router->get('/admin/products', [AdminProductController::class, 'index']);
+$router->get('/admin/products/create', [AdminProductController::class, 'create']);
+$router->post('/admin/products', [AdminProductController::class, 'store']);
+$router->get('/admin/products/{id}/edit', [AdminProductController::class, 'edit']);
+$router->post('/admin/products/{id}', [AdminProductController::class, 'update']);
+$router->post('/admin/products/{id}/delete', [AdminProductController::class, 'destroy']);
+$router->post('/admin/products/{id}/restore', [AdminProductController::class, 'restore']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');

@@ -76,4 +76,63 @@ class Product extends Model
             [$id]
         );
     }
+
+    /** All products for the admin list, including inactive ones. */
+    public static function allForAdmin(): array
+    {
+        return self::fetchAll(
+            'SELECT p.*, c.name AS category_name
+             FROM products p
+             JOIN categories c ON c.id = p.category_id
+             ORDER BY p.is_active DESC, p.name'
+        );
+    }
+
+    public static function create(array $data): int
+    {
+        self::execute(
+            'INSERT INTO products (category_id, name, description, price, stock_qty, image_filename)
+             VALUES (?, ?, ?, ?, ?, ?)',
+            [
+                (int) $data['category_id'],
+                $data['name'],
+                $data['description'] ?? '',
+                $data['price'],
+                (int) $data['stock_qty'],
+                $data['image_filename'] ?? null,
+            ]
+        );
+
+        return (int) self::db()->lastInsertId();
+    }
+
+    public static function update(int $id, array $data): void
+    {
+        self::execute(
+            'UPDATE products
+             SET category_id = ?, name = ?, description = ?, price = ?, stock_qty = ?,
+                 image_filename = COALESCE(?, image_filename)
+             WHERE id = ?',
+            [
+                (int) $data['category_id'],
+                $data['name'],
+                $data['description'] ?? '',
+                $data['price'],
+                (int) $data['stock_qty'],
+                $data['image_filename'] ?? null,
+                $id,
+            ]
+        );
+    }
+
+    /** Soft delete: hide from the catalog but keep order history intact. */
+    public static function softDelete(int $id): void
+    {
+        self::execute('UPDATE products SET is_active = 0 WHERE id = ?', [$id]);
+    }
+
+    public static function restore(int $id): void
+    {
+        self::execute('UPDATE products SET is_active = 1 WHERE id = ?', [$id]);
+    }
 }
