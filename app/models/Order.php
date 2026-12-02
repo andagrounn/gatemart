@@ -20,8 +20,14 @@ class Order extends Model
      * @param array $cartItems rows with product_id, quantity, price
      * @throws RuntimeException when an item exceeds available stock
      */
-    public static function create(int $userId, array $cartItems, string $unit, ?string $notes): int
-    {
+    public static function create(
+        int $userId,
+        array $cartItems,
+        string $unit,
+        ?string $notes,
+        ?string $deliveryDate = null,
+        ?string $deliverySlot = null
+    ): int {
         if ($cartItems === []) {
             throw new RuntimeException('The cart is empty.');
         }
@@ -36,10 +42,10 @@ class Order extends Model
             }
 
             $stmt = $db->prepare(
-                'INSERT INTO orders (user_id, status, delivery_unit, delivery_notes, total_amount)
-                 VALUES (?, ?, ?, ?, ?)'
+                'INSERT INTO orders (user_id, status, delivery_unit, delivery_notes, delivery_date, delivery_slot, total_amount)
+                 VALUES (?, ?, ?, ?, ?, ?, ?)'
             );
-            $stmt->execute([$userId, 'pending', $unit, $notes, $total]);
+            $stmt->execute([$userId, 'pending', $unit, $notes, $deliveryDate, $deliverySlot, $total]);
             $orderId = (int) $db->lastInsertId();
 
             $itemStmt = $db->prepare(
@@ -131,6 +137,67 @@ class Order extends Model
              ORDER BY o.created_at DESC',
             [$userId]
         );
+    }
+
+    /**
+     * One delivery run's orders grouped by block letter - the staff
+     * manifest for a (date, slot) pair. Cancelled orders excluded.
+     *
+     * @return array{blocks: array<string, array>, total: int}
+     */
+    public static function runClusters(string $date, string $slot): array
+    {
+        $orders = self::fetchAll(
+            "SELECT o.*, u.name AS customer_name,
+                    (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
+             FROM orders o JOIN users u ON u.id = o.user_id
+             WHERE o.delivery_date = ? AND o.delivery_slot = ? AND o.status <> 'cancelled'
+             ORDER BY o.delivery_unit",
+            [$date, $slot]
+        );
+
+        $blocks = [];
+        foreach ($orders as $order) {
+            $blocks[\App\Core\DeliveryRuns::blockFromUnit($order['delivery_unit'])][] = $order;
+        }
+        ksort($blocks);
+
+        return ['blocks' => $blocks, 'total' => count($orders)];
+    }
+
+    /**
+     * Per-slot, per-block order counts for one date - the Delivery
+     * Board's data. Counts only; no private details. Cancelled and
+     * unscheduled (NULL slot) orders excluded.
+     *
+     * @return array<string, array{total: int, blocks: array<string, int>}>
+     */
+    public static function boardCounts(string $date): array
+    {
+        $rows = self::fetchAll(
+            "SELECT delivery_slot, delivery_unit
+             FROM orders
+             WHERE delivery_date = ? AND delivery_slot IS NOT NULL AND status <> 'cancelled'",
+            [$date]
+        );
+
+        $counts = [];
+        foreach (\App\Core\DeliveryRuns::SLOTS as $slot) {
+            $counts[$slot] = ['total' => 0, 'blocks' => []];
+        }
+
+        foreach ($rows as $row) {
+            $slot = $row['delivery_slot'];
+            $block = \App\Core\DeliveryRuns::blockFromUnit($row['delivery_unit']);
+            $counts[$slot]['total']++;
+            $counts[$slot]['blocks'][$block] = ($counts[$slot]['blocks'][$block] ?? 0) + 1;
+        }
+
+        foreach ($counts as &$slotCounts) {
+            ksort($slotCounts['blocks']);
+        }
+
+        return $counts;
     }
 
     /** Dashboard aggregates. Revenue excludes cancelled orders. */

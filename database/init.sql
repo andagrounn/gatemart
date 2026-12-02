@@ -67,6 +67,8 @@ CREATE TABLE orders (
                    NOT NULL DEFAULT 'pending',
     delivery_unit  VARCHAR(20)   NOT NULL,
     delivery_notes VARCHAR(255)  NULL,
+    delivery_date  DATE          NULL,
+    delivery_slot  ENUM('11:00', '15:00', '18:00') NULL,
     total_amount   DECIMAL(10,2) NOT NULL,
     created_at     TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at     TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -138,12 +140,17 @@ INSERT INTO products (category_id, name, description, price, stock_qty) VALUES
 (8, 'Water Crackers (pack)',       'Crisp water crackers.',                                260.00, 60),
 (8, 'Cheese Snacks (90 g)',        'Cheezy curls the whole family fights over.',           220.00, 70);
 
--- Sample orders: give each demo resident some history.
+-- Sample orders: give each demo resident some history and put today's
+-- delivery runs on the board (blocks A/C on the 3pm run, B/D on 6pm).
 -- Each order's total_amount equals the sum of its line totals.
-INSERT INTO orders (user_id, status, delivery_unit, delivery_notes, total_amount) VALUES
-(2, 'delivered',        'A-12', 'Leave with security if not home.',  2630.00),
-(2, 'pending',          'A-12', NULL,                                1970.00),
-(3, 'out_for_delivery', 'C-07', 'Call on arrival.',                  3250.00);
+INSERT INTO orders (user_id, status, delivery_unit, delivery_notes, delivery_date, delivery_slot, total_amount) VALUES
+(2, 'delivered',        'A-12', 'Leave with security if not home.',  DATE_SUB(CURDATE(), INTERVAL 1 DAY), '11:00', 2630.00),
+(2, 'pending',          'A-12', NULL,                                CURDATE(), '15:00', 1970.00),
+(3, 'out_for_delivery', 'C-07', 'Call on arrival.',                  CURDATE(), '15:00', 3250.00),
+(2, 'pending',          'A-03', 'For my neighbour, cash ready.',     CURDATE(), '15:00',  450.00),
+(3, 'confirmed',        'C-11', NULL,                                CURDATE(), '15:00', 1400.00),
+(3, 'pending',          'B-04', NULL,                                CURDATE(), '18:00',  400.00),
+(2, 'pending',          'D-02', 'Gate code 4471.',                   CURDATE(), '18:00',  550.00);
 
 INSERT INTO order_items (order_id, product_id, quantity, unit_price, line_total) VALUES
 (1, 1,  2, 120.00,  240.00),
@@ -158,4 +165,9 @@ INSERT INTO order_items (order_id, product_id, quantity, unit_price, line_total)
 (2, 30, 1, 220.00,  220.00),
 (3, 8,  1, 1400.00, 1400.00),
 (3, 7,  1, 950.00,  950.00),
-(3, 24, 1, 900.00,  900.00);
+(3, 24, 1, 900.00,  900.00),
+(4, 12, 1, 450.00,  450.00),
+(5, 15, 1, 800.00,  800.00),
+(5, 10, 1, 600.00,  600.00),
+(6, 20, 2, 200.00,  400.00),
+(7, 21, 1, 550.00,  550.00);
