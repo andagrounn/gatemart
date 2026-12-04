@@ -65,6 +65,13 @@ final class DeliveryRunsTest extends TestCase
         $this->assertSame('Phase 3', DeliveryRuns::phaseLabel(3));
     }
 
+    public function testPartyThresholdIsFive(): void
+    {
+        // Phases are coarse, so a party needs 5+ orders to still mean something.
+        $this->assertFalse(DeliveryRuns::isParty(4));
+        $this->assertTrue(DeliveryRuns::isParty(5));
+    }
+
     public function testSlotLabels(): void
     {
         $this->assertSame('11:00 am', DeliveryRuns::slotLabel('11:00'));

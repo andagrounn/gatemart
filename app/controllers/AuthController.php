@@ -62,13 +62,25 @@ class AuthController extends Controller
         $lot = Lot::find($lotId);
         $lotText = lot_label((int) $lot['phase'], (int) $lot['lot_number']);
 
-        $userId = User::create([
-            'name'     => trim((string) $_POST['name']),
-            'email'    => $email,
-            'password' => (string) $_POST['password'],
-            'lot_id'   => $lotId,
-            'phone'    => trim((string) ($_POST['phone'] ?? '')),
-        ]);
+        try {
+            $userId = User::create([
+                'name'     => trim((string) $_POST['name']),
+                'email'    => $email,
+                'password' => (string) $_POST['password'],
+                'lot_id'   => $lotId,
+                'phone'    => trim((string) ($_POST['phone'] ?? '')),
+            ]);
+        } catch (\RuntimeException $e) {
+            // Lost the race for this lot (or email) between pre-check and insert.
+            flash_old($_POST);
+            $this->render('auth/register', [
+                'title'         => 'Create your account',
+                'errors'        => ['lot_id' => $e->getMessage()],
+                'availableLots' => Lot::available(),
+            ]);
+
+            return;
+        }
 
         // Required notification 1: welcome email on successful registration.
         $appName = (string) app_config()['app']['name'];

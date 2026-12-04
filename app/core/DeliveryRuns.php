@@ -22,6 +22,9 @@ class DeliveryRuns
     public const SLOTS = ['11:00', '15:00', '18:00'];
     public const CUTOFF_MINUTES = 60;
 
+    /** A phase cluster is a "party" at this many orders on one run. */
+    public const PARTY_THRESHOLD = 5;
+
     private const LABELS = ['11:00' => '11:00 am', '15:00' => '3:00 pm', '18:00' => '6:00 pm'];
 
     /** The runs currently open for checkout, earliest first. */
@@ -65,6 +68,12 @@ class DeliveryRuns
     public static function phaseLabel(int $phase): string
     {
         return "Phase {$phase}";
+    }
+
+    /** Does this order count make the phase cluster a "party"? */
+    public static function isParty(int $count): bool
+    {
+        return $count >= self::PARTY_THRESHOLD;
     }
 
     public static function slotLabel(string $slot): string

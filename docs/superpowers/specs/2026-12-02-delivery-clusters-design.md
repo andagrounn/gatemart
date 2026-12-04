@@ -121,7 +121,7 @@ slots disabled. Server re-validates chosen slot is still open at submit
 live countdown to next cutoff; three run columns (gold/green/peach panels
 matching the theme); each column: slot time, OPEN/CLOSED chip, total orders,
 block chips ("Block A × 4") sized/ordered by count; the viewer's own block
-highlighted ("your block"); ≥3 orders in a block shows a "Block Party!"
+highlighted ("your block"); ≥5 orders in a block shows a "Block Party!"
 badge. Data endpoint `GET /api/delivery-board` returns JSON; page polls via
 Fetch every 30 s (reuses the project's Fetch pattern). Nav link for
 residents.

@@ -29,18 +29,27 @@ class User extends Model
      */
     public static function create(array $data): int
     {
-        self::execute(
-            'INSERT INTO users (name, email, password_hash, role, lot_id, phone)
-             VALUES (?, ?, ?, ?, ?, ?)',
-            [
-                $data['name'],
-                $data['email'],
-                password_hash($data['password'], PASSWORD_DEFAULT),
-                $data['role'] ?? 'resident',
-                $data['lot_id'] ?? null,
-                $data['phone'] ?? null,
-            ]
-        );
+        try {
+            self::execute(
+                'INSERT INTO users (name, email, password_hash, role, lot_id, phone)
+                 VALUES (?, ?, ?, ?, ?, ?)',
+                [
+                    $data['name'],
+                    $data['email'],
+                    password_hash($data['password'], PASSWORD_DEFAULT),
+                    $data['role'] ?? 'resident',
+                    $data['lot_id'] ?? null,
+                    $data['phone'] ?? null,
+                ]
+            );
+        } catch (\PDOException $e) {
+            // A race can slip a duplicate past the pre-checks; the UNIQUE
+            // keys on email/lot_id catch it. Surface it as a friendly error.
+            if ($e->getCode() === '23000') {
+                throw new \RuntimeException('That lot or email was just taken — please try again.');
+            }
+            throw $e;
+        }
 
         return (int) self::db()->lastInsertId();
     }

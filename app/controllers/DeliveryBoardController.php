@@ -16,8 +16,6 @@ use App\Models\Order;
  */
 class DeliveryBoardController extends Controller
 {
-    private const PARTY_THRESHOLD = 3;
-
     public function index(): void
     {
         Auth::requireLogin();
@@ -47,7 +45,7 @@ class DeliveryBoardController extends Controller
                 $phases[] = [
                     'phase' => $phase,
                     'count' => $count,
-                    'party' => $count >= self::PARTY_THRESHOLD,
+                    'party' => DeliveryRuns::isParty($count),
                 ];
             }
 
