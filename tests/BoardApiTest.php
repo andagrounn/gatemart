@@ -68,16 +68,16 @@ final class BoardApiTest extends TestCase
 
         $this->assertSame(200, $status);
         $this->assertIsArray($data);
-        foreach (['date', 'runs', 'viewer_block', 'next_cutoff_minutes'] as $key) {
+        foreach (['date', 'runs', 'viewer_phase', 'next_cutoff_minutes'] as $key) {
             $this->assertArrayHasKey($key, $data);
         }
         $this->assertCount(3, $data['runs']);
         foreach ($data['runs'] as $run) {
-            foreach (['slot', 'label', 'open', 'closes_in_minutes', 'total', 'blocks'] as $key) {
+            foreach (['slot', 'label', 'open', 'closes_in_minutes', 'total', 'phases'] as $key) {
                 $this->assertArrayHasKey($key, $run);
             }
-            foreach ($run['blocks'] as $block) {
-                $this->assertSame(['block', 'count', 'party'], array_keys($block));
+            foreach ($run['phases'] as $phase) {
+                $this->assertSame(['phase', 'count', 'party'], array_keys($phase));
             }
         }
     }
@@ -86,9 +86,9 @@ final class BoardApiTest extends TestCase
     {
         [, $body] = $this->curl('/api/delivery-board');
 
-        // Names, emails and full unit numbers must never reach the board.
+        // Names, emails and lot labels must never reach the board - counts only.
         $this->assertStringNotContainsStringIgnoringCase('keisha', $body);
         $this->assertStringNotContainsStringIgnoringCase('gatemart.test', $body);
-        $this->assertDoesNotMatchRegularExpression('/[A-Z]-\d{2}/', $body);
+        $this->assertStringNotContainsString('Lot', $body);
     }
 }

@@ -23,7 +23,7 @@ class Order extends Model
     public static function create(
         int $userId,
         array $cartItems,
-        string $unit,
+        int $lotId,
         ?string $notes,
         ?string $deliveryDate = null,
         ?string $deliverySlot = null
@@ -42,10 +42,10 @@ class Order extends Model
             }
 
             $stmt = $db->prepare(
-                'INSERT INTO orders (user_id, status, delivery_unit, delivery_notes, delivery_date, delivery_slot, total_amount)
+                'INSERT INTO orders (user_id, status, delivery_lot_id, delivery_notes, delivery_date, delivery_slot, total_amount)
                  VALUES (?, ?, ?, ?, ?, ?, ?)'
             );
-            $stmt->execute([$userId, 'pending', $unit, $notes, $deliveryDate, $deliverySlot, $total]);
+            $stmt->execute([$userId, 'pending', $lotId, $notes, $deliveryDate, $deliverySlot, $total]);
             $orderId = (int) $db->lastInsertId();
 
             $itemStmt = $db->prepare(
@@ -91,8 +91,11 @@ class Order extends Model
     public static function find(int $id): ?array
     {
         $order = self::fetchOne(
-            'SELECT o.*, u.name AS customer_name, u.email AS customer_email
-             FROM orders o JOIN users u ON u.id = o.user_id
+            'SELECT o.*, u.name AS customer_name, u.email AS customer_email,
+                    dl.phase AS delivery_phase, dl.lot_number AS delivery_lot_number
+             FROM orders o
+             JOIN users u ON u.id = o.user_id
+             JOIN lots dl ON dl.id = o.delivery_lot_id
              WHERE o.id = ?',
             [$id]
         );
@@ -131,8 +134,9 @@ class Order extends Model
     public static function forUser(int $userId): array
     {
         return self::fetchAll(
-            'SELECT o.*, (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
-             FROM orders o
+            'SELECT o.*, dl.phase AS delivery_phase, dl.lot_number AS delivery_lot_number,
+                    (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
+             FROM orders o JOIN lots dl ON dl.id = o.delivery_lot_id
              WHERE o.user_id = ?
              ORDER BY o.created_at DESC',
             [$userId]
@@ -140,61 +144,64 @@ class Order extends Model
     }
 
     /**
-     * One delivery run's orders grouped by block letter - the staff
+     * One delivery run's orders grouped by community phase - the staff
      * manifest for a (date, slot) pair. Cancelled orders excluded.
      *
-     * @return array{blocks: array<string, array>, total: int}
+     * @return array{phases: array<int, array>, total: int}
      */
     public static function runClusters(string $date, string $slot): array
     {
         $orders = self::fetchAll(
             "SELECT o.*, u.name AS customer_name,
+                    dl.phase AS delivery_phase, dl.lot_number AS delivery_lot_number,
                     (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
-             FROM orders o JOIN users u ON u.id = o.user_id
+             FROM orders o
+             JOIN users u ON u.id = o.user_id
+             JOIN lots dl ON dl.id = o.delivery_lot_id
              WHERE o.delivery_date = ? AND o.delivery_slot = ? AND o.status <> 'cancelled'
-             ORDER BY o.delivery_unit",
+             ORDER BY dl.phase, dl.lot_number",
             [$date, $slot]
         );
 
-        $blocks = [];
+        $phases = [];
         foreach ($orders as $order) {
-            $blocks[\App\Core\DeliveryRuns::blockFromUnit($order['delivery_unit'])][] = $order;
+            $phases[(int) $order['delivery_phase']][] = $order;
         }
-        ksort($blocks);
+        ksort($phases);
 
-        return ['blocks' => $blocks, 'total' => count($orders)];
+        return ['phases' => $phases, 'total' => count($orders)];
     }
 
     /**
-     * Per-slot, per-block order counts for one date - the Delivery
+     * Per-slot, per-phase order counts for one date - the Delivery
      * Board's data. Counts only; no private details. Cancelled and
      * unscheduled (NULL slot) orders excluded.
      *
-     * @return array<string, array{total: int, blocks: array<string, int>}>
+     * @return array<string, array{total: int, phases: array<int, int>}>
      */
     public static function boardCounts(string $date): array
     {
         $rows = self::fetchAll(
-            "SELECT delivery_slot, delivery_unit
-             FROM orders
-             WHERE delivery_date = ? AND delivery_slot IS NOT NULL AND status <> 'cancelled'",
+            "SELECT o.delivery_slot, dl.phase AS delivery_phase
+             FROM orders o JOIN lots dl ON dl.id = o.delivery_lot_id
+             WHERE o.delivery_date = ? AND o.delivery_slot IS NOT NULL AND o.status <> 'cancelled'",
             [$date]
         );
 
         $counts = [];
         foreach (\App\Core\DeliveryRuns::SLOTS as $slot) {
-            $counts[$slot] = ['total' => 0, 'blocks' => []];
+            $counts[$slot] = ['total' => 0, 'phases' => []];
         }
 
         foreach ($rows as $row) {
             $slot = $row['delivery_slot'];
-            $block = \App\Core\DeliveryRuns::blockFromUnit($row['delivery_unit']);
+            $phase = (int) $row['delivery_phase'];
             $counts[$slot]['total']++;
-            $counts[$slot]['blocks'][$block] = ($counts[$slot]['blocks'][$block] ?? 0) + 1;
+            $counts[$slot]['phases'][$phase] = ($counts[$slot]['phases'][$phase] ?? 0) + 1;
         }
 
         foreach ($counts as &$slotCounts) {
-            ksort($slotCounts['blocks']);
+            ksort($slotCounts['phases']);
         }
 
         return $counts;
@@ -309,8 +316,11 @@ class Order extends Model
 
         return self::fetchAll(
             "SELECT o.*, u.name AS customer_name,
+                    dl.phase AS delivery_phase, dl.lot_number AS delivery_lot_number,
                     (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
-             FROM orders o JOIN users u ON u.id = o.user_id
+             FROM orders o
+             JOIN users u ON u.id = o.user_id
+             JOIN lots dl ON dl.id = o.delivery_lot_id
              WHERE {$where}
              ORDER BY o.created_at DESC",
             $params

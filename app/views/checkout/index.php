@@ -11,15 +11,9 @@
                     <?php require __DIR__ . '/_slots.php'; ?>
 
                     <div class="mb-3">
-                        <label for="delivery_unit" class="form-label">Deliver to unit</label>
-                        <input type="text" class="form-control <?= isset($errors['delivery_unit']) ? 'is-invalid' : '' ?>"
-                               id="delivery_unit" name="delivery_unit"
-                               value="<?= e(old('delivery_unit', (string) $unit)) ?>" required maxlength="20">
-                        <?php if (isset($errors['delivery_unit'])): ?>
-                            <div class="invalid-feedback"><?= e($errors['delivery_unit']) ?></div>
-                        <?php else: ?>
-                            <div class="form-text">Pre-filled from your profile — change it if you're sending this elsewhere in the community.</div>
-                        <?php endif; ?>
+                        <span class="form-label d-block">Delivering to</span>
+                        <div class="fs-5 fw-bold"><i class="bi bi-house-door text-success"></i> <?= e($lotLabel) ?></div>
+                        <div class="form-text">Orders are delivered to your registered lot.</div>
                     </div>
 
                     <div class="mb-4">

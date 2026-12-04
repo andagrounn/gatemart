@@ -1,6 +1,6 @@
 <?php
 /**
- * Delivery run picker. Expects: $openRuns, $boardCounts, $viewerBlock,
+ * Delivery run picker. Expects: $openRuns, $boardCounts, $viewerPhase,
  * $now, $errors. Live counts are the nudge: residents see neighbours
  * already on each run.
  */
@@ -13,7 +13,7 @@ $oldSlot = old('delivery_slot', $openRuns[0]['slot']);
         Choose your delivery run
         <span class="text-muted fw-normal">— <?= $isToday ? 'today' : 'tomorrow, ' . e((new DateTimeImmutable($runDate))->format('M j')) ?></span>
     </h2>
-    <p class="text-muted small mb-3">Orders going to the same block deliver together. Join your neighbours!</p>
+    <p class="text-muted small mb-3">Orders going to the same phase deliver together. Join your neighbours!</p>
 
     <?php if (isset($errors['delivery_slot'])): ?>
         <div class="alert alert-danger py-2" role="alert"><?= e($errors['delivery_slot']) ?></div>
@@ -24,8 +24,8 @@ $oldSlot = old('delivery_slot', $openRuns[0]['slot']);
     <div class="row g-2">
         <?php foreach ($openRuns as $run): ?>
             <?php
-            $counts = $boardCounts[$run['slot']] ?? ['total' => 0, 'blocks' => []];
-            $mine = $counts['blocks'][$viewerBlock] ?? 0;
+            $counts = $boardCounts[$run['slot']] ?? ['total' => 0, 'phases' => []];
+            $mine = $counts['phases'][$viewerPhase] ?? 0;
             $minutes = \App\Core\DeliveryRuns::minutesUntilCutoff($run, $now);
             ?>
             <div class="col-sm-4">
@@ -43,7 +43,7 @@ $oldSlot = old('delivery_slot', $openRuns[0]['slot']);
                     </span>
                     <?php if ($mine > 0): ?>
                         <span class="badge text-bg-success mt-1">
-                            <?= (int) $mine ?> from Block <?= e($viewerBlock) ?> 🎉
+                            <?= (int) $mine ?> from Phase <?= (int) $viewerPhase ?> 🎉
                         </span>
                     <?php endif; ?>
                 </label>

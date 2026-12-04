@@ -32,12 +32,13 @@ final class OrderCreateTest extends TestCase
     {
         $stockBefore = $this->stockOf(1);
 
-        $orderId = Order::create(2, $this->cartItems(), 'A-12', 'Ring twice.');
+        $orderId = Order::create(2, $this->cartItems(), 12, 'Ring twice.');
 
         $order = Order::find($orderId);
         $this->assertNotNull($order);
         $this->assertSame('pending', $order['status']);
-        $this->assertSame('A-12', $order['delivery_unit']);
+        $this->assertSame(1, (int) $order['delivery_phase']);   // lot 12 = Phase 1
+        $this->assertSame(12, (int) $order['delivery_lot_number']);
         // total = 3*120 + 2*380 = 1120
         $this->assertSame(1120.0, (float) $order['total_amount']);
 
@@ -52,7 +53,7 @@ final class OrderCreateTest extends TestCase
     {
         $this->expectException(RuntimeException::class);
 
-        Order::create(2, [['product_id' => 8, 'quantity' => 9999, 'price' => 1400.0]], 'A-12', null);
+        Order::create(2, [['product_id' => 8, 'quantity' => 9999, 'price' => 1400.0]], 8, null);
     }
 
     public function testStockUnchangedWhenOrderRejected(): void
@@ -60,7 +61,7 @@ final class OrderCreateTest extends TestCase
         $before = $this->stockOf(8);
 
         try {
-            Order::create(2, [['product_id' => 8, 'quantity' => 9999, 'price' => 1400.0]], 'A-12', null);
+            Order::create(2, [['product_id' => 8, 'quantity' => 9999, 'price' => 1400.0]], 8, null);
         } catch (RuntimeException) {
             // expected
         }

@@ -35,21 +35,21 @@
 <?php else: ?>
     <p class="text-muted">
         <strong><?= (int) $clusters['total'] ?></strong> order<?= $clusters['total'] === 1 ? '' : 's' ?>
-        across <strong><?= count($clusters['blocks']) ?></strong>
-        block<?= count($clusters['blocks']) === 1 ? '' : 's' ?> — one trip per block.
+        across <strong><?= count($clusters['phases']) ?></strong>
+        phase<?= count($clusters['phases']) === 1 ? '' : 's' ?> — one trip per phase.
     </p>
 
-    <?php foreach ($clusters['blocks'] as $block => $orders): ?>
+    <?php foreach ($clusters['phases'] as $phase => $orders): ?>
         <div class="card mb-3">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
-                <h2 class="h5 mb-0"><i class="bi bi-houses"></i> Block <?= e($block === '?' ? 'Other' : $block) ?></h2>
+                <h2 class="h5 mb-0"><i class="bi bi-houses"></i> <?= e(\App\Core\DeliveryRuns::phaseLabel((int) $phase)) ?></h2>
                 <span class="badge text-bg-success"><?= count($orders) ?> stop<?= count($orders) === 1 ? '' : 's' ?></span>
             </div>
             <div class="table-responsive">
                 <table class="table align-middle mb-0 table-status">
                     <thead class="table-light">
                         <tr>
-                            <th scope="col">Unit</th>
+                            <th scope="col">Lot</th>
                             <th scope="col">Order</th>
                             <th scope="col">Customer</th>
                             <th scope="col" class="text-end">Items</th>
@@ -61,7 +61,7 @@
                     <tbody>
                         <?php foreach ($orders as $order): ?>
                             <tr>
-                                <td class="fw-bold"><?= e($order['delivery_unit']) ?></td>
+                                <td class="fw-bold"><?= e(lot_label((int) $order['delivery_phase'], (int) $order['delivery_lot_number'])) ?></td>
                                 <td>
                                     <a href="<?= e(url('/admin/orders/' . (int) $order['id'])) ?>">#<?= (int) $order['id'] ?></a>
                                 </td>

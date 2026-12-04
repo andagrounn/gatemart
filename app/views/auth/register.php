@@ -29,12 +29,28 @@
 
                     <div class="row">
                         <div class="col-sm-6 mb-3">
-                            <label for="unit_number" class="form-label">Unit number</label>
-                            <input type="text" class="form-control <?= isset($errors['unit_number']) ? 'is-invalid' : '' ?>"
-                                   id="unit_number" name="unit_number" value="<?= e(old('unit_number')) ?>"
-                                   placeholder="e.g. A-12" required maxlength="20">
-                            <?php if (isset($errors['unit_number'])): ?>
-                                <div class="invalid-feedback"><?= e($errors['unit_number']) ?></div>
+                            <label for="lot_id" class="form-label">Your lot</label>
+                            <select class="form-select <?= isset($errors['lot_id']) ? 'is-invalid' : '' ?>"
+                                    id="lot_id" name="lot_id" required>
+                                <option value="">Choose your lot…</option>
+                                <?php
+                                $currentPhase = null;
+                                foreach ($availableLots as $lot):
+                                    if ($currentPhase !== $lot['phase']):
+                                        if ($currentPhase !== null): ?></optgroup><?php endif; ?>
+                                        <optgroup label="Phase <?= (int) $lot['phase'] ?>">
+                                        <?php $currentPhase = $lot['phase'];
+                                    endif; ?>
+                                    <option value="<?= (int) $lot['id'] ?>" <?= old('lot_id') === (string) $lot['id'] ? 'selected' : '' ?>>
+                                        <?= e(lot_label((int) $lot['phase'], (int) $lot['lot_number'])) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                                <?php if ($currentPhase !== null): ?></optgroup><?php endif; ?>
+                            </select>
+                            <?php if (isset($errors['lot_id'])): ?>
+                                <div class="invalid-feedback"><?= e($errors['lot_id']) ?></div>
+                            <?php else: ?>
+                                <div class="form-text">Only unclaimed community lots are listed — one account per lot.</div>
                             <?php endif; ?>
                         </div>
                         <div class="col-sm-6 mb-3">

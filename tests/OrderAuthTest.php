@@ -34,7 +34,7 @@ final class OrderAuthTest extends TestCase
         $orderId = Order::create(
             3,
             [['product_id' => 15, 'quantity' => 2, 'price' => 800.0]],
-            'C-07',
+            37,
             null
         );
 
@@ -65,7 +65,7 @@ final class OrderAuthTest extends TestCase
         $orderId = Order::create(
             3,
             [['product_id' => 17, 'quantity' => 3, 'price' => 750.0]],
-            'C-07',
+            37,
             null
         );
         $stockAfterOrder = $this->stockOf(17);
@@ -83,7 +83,7 @@ final class OrderAuthTest extends TestCase
         $orderId = Order::create(
             3,
             [['product_id' => 19, 'quantity' => 2, 'price' => 320.0]],
-            'C-07',
+            37,
             null
         );
 

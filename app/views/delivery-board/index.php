@@ -4,7 +4,7 @@
         <h1>Delivery Board</h1>
         <p class="fs-5 mb-1">
             <?= $is_today ? "Today's runs" : 'Today\'s deliveries are done — showing <strong>tomorrow\'s</strong> runs' ?>
-            — orders from the same block deliver together.
+            — orders from the same phase deliver together.
         </p>
         <p class="mb-0 fs-5">
             <i class="bi bi-stopwatch text-danger"></i>
@@ -14,7 +14,7 @@
     </div>
 </div>
 
-<div id="board-columns" class="row g-3" data-viewer-block="<?= e($viewer_block) ?>">
+<div id="board-columns" class="row g-3" data-viewer-phase="<?= e((string) $viewer_phase) ?>">
     <?php $panelTones = ['gm-panel-sky', 'gm-panel-green', 'gm-panel-peach']; ?>
     <?php foreach ($runs as $i => $run): ?>
         <div class="col-md-4">
@@ -31,16 +31,16 @@
                     <i class="bi bi-bag-check"></i>
                     <span data-total-n><?= (int) $run['total'] ?></span> order<?= $run['total'] === 1 ? '' : 's' ?> on this run
                 </p>
-                <div class="d-flex flex-wrap gap-2" data-blocks>
-                    <?php if ($run['blocks'] === []): ?>
+                <div class="d-flex flex-wrap gap-2" data-phases>
+                    <?php if ($run['phases'] === []): ?>
                         <span class="text-muted" data-empty>No orders yet — be the first on this run!</span>
                     <?php endif; ?>
-                    <?php foreach ($run['blocks'] as $block): ?>
-                        <span class="gm-block-chip <?= $block['block'] === $viewer_block ? 'gm-block-mine' : '' ?>">
+                    <?php foreach ($run['phases'] as $phaseChip): ?>
+                        <span class="gm-block-chip <?= $phaseChip['phase'] === $viewer_phase ? 'gm-block-mine' : '' ?>">
                             <i class="bi bi-houses"></i>
-                            Block <?= e($block['block']) ?> × <?= (int) $block['count'] ?>
-                            <?= $block['party'] ? ' <span class="gm-party">Block Party! 🎉</span>' : '' ?>
-                            <?= $block['block'] === $viewer_block ? ' <small>(your block)</small>' : '' ?>
+                            Phase <?= (int) $phaseChip['phase'] ?> × <?= (int) $phaseChip['count'] ?>
+                            <?= $phaseChip['party'] ? ' <span class="gm-party">Phase Party! 🎉</span>' : '' ?>
+                            <?= $phaseChip['phase'] === $viewer_phase ? ' <small>(your phase)</small>' : '' ?>
                         </span>
                     <?php endforeach; ?>
                 </div>

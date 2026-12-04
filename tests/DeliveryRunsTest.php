@@ -59,14 +59,10 @@ final class DeliveryRunsTest extends TestCase
         $this->assertSame(60, DeliveryRuns::minutesUntilCutoff($next, $this->at('13:00')));
     }
 
-    public function testBlockFromUnitParsing(): void
+    public function testPhaseLabel(): void
     {
-        $this->assertSame('A', DeliveryRuns::blockFromUnit('A-12'));
-        $this->assertSame('C', DeliveryRuns::blockFromUnit('c07'));
-        $this->assertSame('AB', DeliveryRuns::blockFromUnit('AB-3'));
-        $this->assertSame('?', DeliveryRuns::blockFromUnit('12'));
-        $this->assertSame('?', DeliveryRuns::blockFromUnit(''));
-        $this->assertSame('?', DeliveryRuns::blockFromUnit(null));
+        $this->assertSame('Phase 1', DeliveryRuns::phaseLabel(1));
+        $this->assertSame('Phase 3', DeliveryRuns::phaseLabel(3));
     }
 
     public function testSlotLabels(): void

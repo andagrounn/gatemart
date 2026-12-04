@@ -58,18 +58,17 @@ final class RunManifestTest extends TestCase
         $this->assertSame(403, $status);
     }
 
-    public function testManifestGroupsByBlock(): void
+    public function testManifestGroupsByPhase(): void
     {
         $this->login('admin@gatemart.test', 'Admin123!');
 
-        // Seeded: today's 18:00 run has orders in blocks B and D.
+        // Seeded: today's 18:00 run has two Phase 3 orders (Kevin lot 2, Dwayne lot 7).
         $today = (new DateTimeImmutable('now'))->format('Y-m-d');
         [$status, $body] = $this->curl('/admin/runs?date=' . $today . '&slot=18:00');
 
         $this->assertSame(200, $status);
-        $this->assertStringContainsString('Block B', $body);
-        $this->assertStringContainsString('Block D', $body);
-        $this->assertStringContainsString('B-04', $body);
-        $this->assertStringContainsString('D-02', $body);
+        $this->assertStringContainsString('Phase 3', $body);
+        $this->assertStringContainsString('Phase 3 Lot 2', $body);
+        $this->assertStringContainsString('Phase 3 Lot 7', $body);
     }
 }

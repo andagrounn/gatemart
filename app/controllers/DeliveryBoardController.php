@@ -42,10 +42,10 @@ class DeliveryBoardController extends Controller
 
         $runs = [];
         foreach (DeliveryRuns::SLOTS as $slot) {
-            $blocks = [];
-            foreach ($counts[$slot]['blocks'] as $block => $count) {
-                $blocks[] = [
-                    'block' => $block,
+            $phases = [];
+            foreach ($counts[$slot]['phases'] as $phase => $count) {
+                $phases[] = [
+                    'phase' => $phase,
                     'count' => $count,
                     'party' => $count >= self::PARTY_THRESHOLD,
                 ];
@@ -60,17 +60,18 @@ class DeliveryBoardController extends Controller
                     ? DeliveryRuns::minutesUntilCutoff(['closes_at' => $openSlots[$slot]], $now)
                     : 0,
                 'total'             => $counts[$slot]['total'],
-                'blocks'            => $blocks,
+                'phases'            => $phases,
             ];
         }
 
         $next = $openRuns[0];
+        $user = Auth::user();
 
         return [
             'date'                => $date,
             'is_today'            => $date === $now->format('Y-m-d'),
             'runs'                => $runs,
-            'viewer_block'        => DeliveryRuns::blockFromUnit(Auth::user()['unit_number'] ?? null),
+            'viewer_phase'        => isset($user['lot_phase']) ? (int) $user['lot_phase'] : null,
             'next_slot_label'     => DeliveryRuns::slotLabel($next['slot']),
             'next_cutoff_minutes' => DeliveryRuns::minutesUntilCutoff($next, $now),
         ];

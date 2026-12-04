@@ -10,7 +10,7 @@ $nextClusters = \App\Models\Order::runClusters($nextRun['date'], $nextRun['slot'
         Next run: <strong><?= e((new DateTimeImmutable($nextRun['date']))->format('D, M j')) ?>
         at <?= e(\App\Core\DeliveryRuns::slotLabel($nextRun['slot'])) ?></strong>
         — <?= (int) $nextClusters['total'] ?> order<?= $nextClusters['total'] === 1 ? '' : 's' ?>
-        in <?= count($nextClusters['blocks']) ?> block<?= count($nextClusters['blocks']) === 1 ? '' : 's' ?>
+        in <?= count($nextClusters['phases']) ?> phase<?= count($nextClusters['phases']) === 1 ? '' : 's' ?>
     </span>
     <a class="btn btn-gm btn-sm" href="<?= e(url('/admin/runs?date=' . $nextRun['date'] . '&slot=' . $nextRun['slot'])) ?>">
         View manifest <i class="bi bi-arrow-right"></i>

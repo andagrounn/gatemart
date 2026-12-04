@@ -20,7 +20,7 @@ final class ReceiptAuthTest extends TestCase
         $this->assertNotNull($html);
         $this->assertStringContainsString('Order #1', $html);
         $this->assertStringContainsString('GateMart', $html);
-        $this->assertStringContainsString('A-12', $html);
+        $this->assertStringContainsString('Phase 1 Lot 12', $html);
     }
 
     public function testReturnsNullForNonOwner(): void

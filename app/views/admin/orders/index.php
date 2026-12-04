@@ -44,7 +44,7 @@
                             <?php if (!empty($order['delivery_slot'])): ?>
                                 <?= e(date('M j', strtotime($order['delivery_date']))) ?>,
                                 <?= e(\App\Core\DeliveryRuns::slotLabel($order['delivery_slot'])) ?>
-                                <span class="badge text-bg-light"><?= e(\App\Core\DeliveryRuns::blockFromUnit($order['delivery_unit'])) ?></span>
+                                <span class="badge text-bg-light"><?= e(\App\Core\DeliveryRuns::phaseLabel((int) $order['delivery_phase'])) ?></span>
                             <?php else: ?>
                                 <span class="text-muted">—</span>
                             <?php endif; ?>

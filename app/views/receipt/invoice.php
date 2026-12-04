@@ -34,11 +34,11 @@
             <td class="right">
                 <strong>Deliver to</strong><br>
                 <?= e($order['customer_name']) ?><br>
-                Unit <?= e($order['delivery_unit']) ?>
+                <?= e(lot_label((int) $order['delivery_phase'], (int) $order['delivery_lot_number'])) ?>
                 <?php if (!empty($order['delivery_slot'])): ?>
                     <br><span class="muted">Run: <?= e((new DateTimeImmutable($order['delivery_date']))->format('M j')) ?>,
                     <?= e(\App\Core\DeliveryRuns::slotLabel($order['delivery_slot'])) ?>
-                    (Block <?= e(\App\Core\DeliveryRuns::blockFromUnit($order['delivery_unit'])) ?>)</span>
+                    (<?= e(\App\Core\DeliveryRuns::phaseLabel((int) $order['delivery_phase'])) ?>)</span>
                 <?php endif; ?>
             </td>
         </tr>

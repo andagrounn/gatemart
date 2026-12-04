@@ -12,14 +12,14 @@ final class SchemaTest extends TestCase
         $stmt = Database::conn()->prepare(
             'SELECT TABLE_NAME FROM information_schema.TABLES
              WHERE TABLE_SCHEMA = DATABASE()
-               AND TABLE_NAME IN (?, ?, ?, ?, ?)'
+               AND TABLE_NAME IN (?, ?, ?, ?, ?, ?)'
         );
-        $stmt->execute(['users', 'categories', 'products', 'orders', 'order_items']);
+        $stmt->execute(['users', 'categories', 'products', 'orders', 'order_items', 'lots']);
         $tables = array_column($stmt->fetchAll(), 'TABLE_NAME');
         sort($tables);
 
         $this->assertSame(
-            ['categories', 'order_items', 'orders', 'products', 'users'],
+            ['categories', 'lots', 'order_items', 'orders', 'products', 'users'],
             $tables
         );
     }

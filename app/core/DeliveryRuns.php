@@ -61,14 +61,10 @@ class DeliveryRuns
         return max(0, intdiv($seconds, 60));
     }
 
-    /** Block letter from a unit address: A-12 -> A, c07 -> C, 12 -> ?. */
-    public static function blockFromUnit(?string $unit): string
+    /** Label for a delivery cluster, which is a community phase: "Phase 1". */
+    public static function phaseLabel(int $phase): string
     {
-        if ($unit !== null && preg_match('/^([A-Za-z]+)/', trim($unit), $m)) {
-            return strtoupper($m[1]);
-        }
-
-        return '?';
+        return "Phase {$phase}";
     }
 
     public static function slotLabel(string $slot): string

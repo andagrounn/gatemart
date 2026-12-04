@@ -29,11 +29,13 @@ class Auth
         }
 
         $_SESSION['user'] = [
-            'id'          => (int) $user['id'],
-            'name'        => $user['name'],
-            'email'       => $user['email'],
-            'role'        => $user['role'],
-            'unit_number' => $user['unit_number'],
+            'id'         => (int) $user['id'],
+            'name'       => $user['name'],
+            'email'      => $user['email'],
+            'role'       => $user['role'],
+            'lot_id'     => $user['lot_id'] !== null ? (int) $user['lot_id'] : null,
+            'lot_phase'  => $user['lot_phase'] !== null ? (int) $user['lot_phase'] : null,
+            'lot_number' => $user['lot_number'] !== null ? (int) $user['lot_number'] : null,
         ];
 
         return true;

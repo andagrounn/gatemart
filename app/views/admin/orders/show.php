@@ -64,7 +64,7 @@
                 <h2 class="h5 mb-3">Customer &amp; delivery</h2>
                 <p class="mb-1"><i class="bi bi-person"></i> <?= e($order['customer_name']) ?></p>
                 <p class="mb-1"><i class="bi bi-envelope"></i> <?= e($order['customer_email']) ?></p>
-                <p class="mb-1"><i class="bi bi-house-door"></i> Unit <strong><?= e($order['delivery_unit']) ?></strong></p>
+                <p class="mb-1"><i class="bi bi-house-door"></i> <strong><?= e(lot_label((int) $order['delivery_phase'], (int) $order['delivery_lot_number'])) ?></strong></p>
                 <?php if (!empty($order['delivery_notes'])): ?>
                     <p class="text-muted mb-1"><i class="bi bi-chat-left-text"></i> <?= e($order['delivery_notes']) ?></p>
                 <?php endif; ?>

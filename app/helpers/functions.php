@@ -69,6 +69,12 @@ function clear_old(): void
     unset($_SESSION['_old']);
 }
 
+/** Human label for a lot: "Phase 1 Lot 9". */
+function lot_label(int $phase, int $number): string
+{
+    return "Phase {$phase} Lot {$number}";
+}
+
 /**
  * Image URL for a product row: an admin-uploaded image wins, otherwise
  * the bundled demo illustration for seeded products, otherwise null

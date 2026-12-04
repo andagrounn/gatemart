@@ -86,7 +86,6 @@ final class CheckoutSlotTest extends TestCase
 
         [$status, $body] = $this->post('/checkout', [
             'csrf_token'    => $this->csrfFrom('/checkout'),
-            'delivery_unit' => 'A-12',
             'delivery_date' => (new DateTimeImmutable('tomorrow'))->format('Y-m-d'),
             'delivery_slot' => '23:00',
         ]);
@@ -102,7 +101,6 @@ final class CheckoutSlotTest extends TestCase
 
         [$status] = $this->post('/checkout', [
             'csrf_token'    => $this->csrfFrom('/checkout'),
-            'delivery_unit' => 'A-12',
             'delivery_date' => (new DateTimeImmutable('yesterday'))->format('Y-m-d'),
             'delivery_slot' => '11:00',
         ]);
@@ -111,23 +109,24 @@ final class CheckoutSlotTest extends TestCase
         $this->assertSame($before, $this->orderCount());
     }
 
-    public function testCheckoutStoresChosenRun(): void
+    public function testCheckoutStoresChosenRunToOwnLot(): void
     {
         $run = DeliveryRuns::nextOpenRun(new DateTimeImmutable('now'));
 
         [$status] = $this->post('/checkout', [
             'csrf_token'    => $this->csrfFrom('/checkout'),
-            'delivery_unit' => 'A-12',
             'delivery_date' => $run['date'],
             'delivery_slot' => $run['slot'],
         ]);
 
         $this->assertSame(302, $status);
 
+        // Keisha owns lot 12 - the order must deliver there, not to a typed unit.
         $row = Database::conn()->query(
-            'SELECT delivery_date, delivery_slot FROM orders ORDER BY id DESC LIMIT 1'
+            'SELECT delivery_date, delivery_slot, delivery_lot_id FROM orders ORDER BY id DESC LIMIT 1'
         )->fetch();
         $this->assertSame($run['date'], $row['delivery_date']);
         $this->assertSame($run['slot'], $row['delivery_slot']);
+        $this->assertSame(12, (int) $row['delivery_lot_id']);
     }
 }

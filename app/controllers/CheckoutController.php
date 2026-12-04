@@ -19,6 +19,10 @@ class CheckoutController extends Controller
     {
         Auth::requireLogin();
 
+        if (!$this->requireLot()) {
+            return;
+        }
+
         if (Cart::items() === []) {
             flash('warning', 'Your cart is empty — add something first.');
             redirect('/products');
@@ -27,22 +31,36 @@ class CheckoutController extends Controller
         $this->render('checkout/index', $this->viewData([]));
     }
 
+    /** A resident needs a lot to receive a delivery; admins/lot-less cannot order. */
+    private function requireLot(): bool
+    {
+        if (empty(Auth::user()['lot_id'])) {
+            flash('warning', 'Only residents with a registered lot can place orders.');
+            redirect('/products');
+
+            return false;
+        }
+
+        return true;
+    }
+
     /** Shared view data: cart summary + live run cards. */
     private function viewData(array $errors): array
     {
         $now = new \DateTimeImmutable('now');
         $openRuns = DeliveryRuns::openRuns($now);
+        $user = Auth::user();
 
         return [
             'title'       => 'Checkout',
             'items'       => Cart::items(),
             'total'       => Cart::total(),
-            'unit'        => old('delivery_unit', (string) (Auth::user()['unit_number'] ?? '')),
+            'lotLabel'    => lot_label((int) $user['lot_phase'], (int) $user['lot_number']),
             'errors'      => $errors,
             'openRuns'    => $openRuns,
             'now'         => $now,
             'boardCounts' => Order::boardCounts($openRuns[0]['date']),
-            'viewerBlock' => DeliveryRuns::blockFromUnit(Auth::user()['unit_number'] ?? null),
+            'viewerPhase' => (int) $user['lot_phase'],
         ];
     }
 
@@ -51,6 +69,10 @@ class CheckoutController extends Controller
         Auth::requireLogin();
         Csrf::requireValid();
 
+        if (!$this->requireLot()) {
+            return;
+        }
+
         $items = Cart::items();
         if ($items === []) {
             flash('warning', 'Your cart is empty.');
@@ -58,7 +80,6 @@ class CheckoutController extends Controller
         }
 
         $errors = Validator::check($_POST, [
-            'delivery_unit'  => ['required', 'max:20'],
             'delivery_notes' => ['max:255'],
         ]);
 
@@ -95,7 +116,7 @@ class CheckoutController extends Controller
             $orderId = Order::create(
                 Auth::id(),
                 $cartItems,
-                trim((string) $_POST['delivery_unit']),
+                (int) Auth::user()['lot_id'],
                 trim((string) ($_POST['delivery_notes'] ?? '')) ?: null,
                 $chosenDate,
                 $chosenSlot
@@ -149,13 +170,13 @@ class CheckoutController extends Controller
             $order['customer_email'],
             'GateMart order #' . $orderId . ' confirmed',
             '<h2>Thanks for your order, ' . e($order['customer_name']) . '!</h2>'
-            . '<p>Order <strong>#' . $orderId . '</strong> is confirmed and will be delivered to unit '
-            . '<strong>' . e($order['delivery_unit']) . '</strong>.</p>'
+            . '<p>Order <strong>#' . $orderId . '</strong> is confirmed and will be delivered to '
+            . '<strong>' . e(lot_label((int) $order['delivery_phase'], (int) $order['delivery_lot_number'])) . '</strong>.</p>'
             . (!empty($order['delivery_slot'])
                 ? '<p>Delivery run: <strong>'
                     . e((new \DateTimeImmutable($order['delivery_date']))->format('D, M j')) . ' at '
-                    . e(DeliveryRuns::slotLabel($order['delivery_slot'])) . '</strong> — your order rides with the Block '
-                    . e(DeliveryRuns::blockFromUnit($order['delivery_unit'])) . ' cluster.</p>'
+                    . e(DeliveryRuns::slotLabel($order['delivery_slot'])) . '</strong> — your order rides with the '
+                    . e(DeliveryRuns::phaseLabel((int) $order['delivery_phase'])) . ' cluster.</p>'
                 : '')
             . '<table border="0" cellpadding="6" style="border-collapse:collapse">'
             . '<tr><th align="left">Item</th><th>Qty</th><th align="right">Total</th></tr>'

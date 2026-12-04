@@ -9,7 +9,7 @@
     const countdown = document.getElementById('board-countdown');
     if (!columns) return;
 
-    const viewerBlock = columns.dataset.viewerBlock;
+    const viewerPhase = columns.dataset.viewerPhase;
 
     function esc(value) {
         return String(value ?? '')
@@ -17,12 +17,12 @@
             .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function blockChip(b) {
-        const mine = b.block === viewerBlock;
+    function phaseChip(p) {
+        const mine = String(p.phase) === String(viewerPhase);
         return '<span class="gm-block-chip ' + (mine ? 'gm-block-mine' : '') + '">'
-            + '<i class="bi bi-houses"></i> Block ' + esc(b.block) + ' × ' + Number(b.count)
-            + (b.party ? ' <span class="gm-party">Block Party! 🎉</span>' : '')
-            + (mine ? ' <small>(your block)</small>' : '')
+            + '<i class="bi bi-houses"></i> Phase ' + esc(p.phase) + ' × ' + Number(p.count)
+            + (p.party ? ' <span class="gm-party">Phase Party! 🎉</span>' : '')
+            + (mine ? ' <small>(your phase)</small>' : '')
             + '</span>';
     }
 
@@ -47,9 +47,9 @@
                     chip.textContent = 'CLOSED';
                 }
 
-                const blocks = panel.querySelector('[data-blocks]');
-                blocks.innerHTML = run.blocks.length
-                    ? run.blocks.map(blockChip).join('')
+                const phases = panel.querySelector('[data-phases]');
+                phases.innerHTML = run.phases.length
+                    ? run.phases.map(phaseChip).join('')
                     : '<span class="text-muted">No orders yet — be the first on this run!</span>';
             });
 
