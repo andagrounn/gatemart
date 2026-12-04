@@ -11,3 +11,7 @@ storage/logs/*
 .phpunit.result.cache
 .devdb/
 .gstack/
+
+# Personal prep/study aids — not submission artifacts
+docs/EXPLAIN_CODE_CHEATSHEET.md
+docs/CLINIC_PREP.md
