@@ -2,10 +2,20 @@
 
 ```mermaid
 erDiagram
+    LOTS ||--o| USERS : "claimed by"
+    LOTS ||--o{ ORDERS : "delivered to"
     USERS ||--o{ ORDERS : places
     ORDERS ||--|{ ORDER_ITEMS : contains
     CATEGORIES ||--o{ PRODUCTS : groups
     PRODUCTS ||--o{ ORDER_ITEMS : "appears in"
+
+    LOTS {
+        int id PK
+        int phase
+        int lot_number
+        tinyint is_active
+        timestamp created_at
+    }
 
     USERS {
         int id PK
@@ -13,7 +23,7 @@ erDiagram
         varchar email UK
         varchar password_hash
         enum role "resident | admin"
-        varchar unit_number
+        int lot_id FK "UK, null for admins"
         varchar phone
         timestamp created_at
     }
@@ -40,8 +50,10 @@ erDiagram
     ORDERS {
         int id PK
         int user_id FK
+        int delivery_lot_id FK
         enum status "pending | confirmed | packed | out_for_delivery | delivered | cancelled"
-        varchar delivery_unit
+        date delivery_date
+        enum delivery_slot "11:00 | 15:00 | 18:00"
         varchar delivery_notes
         decimal total_amount
         timestamp created_at
@@ -62,6 +74,8 @@ erDiagram
 
 | Relationship | Cardinality | Meaning |
 |---|---|---|
+| lots → users | 1 to 0..1 | each home (lot) is claimed by at most one resident account; admins have no lot |
+| lots → orders | 1 to many | every order is delivered to a lot; deliveries cluster by the lot's phase |
 | users → orders | 1 to many | a resident places many orders; every order has one owner |
 | orders → order_items | 1 to many | an order holds one line per product |
 | categories → products | 1 to many | each product belongs to one category |

@@ -12,7 +12,7 @@ use DateTimeImmutable;
  * Three fixed runs a day (11:00, 15:00, 18:00). A run closes to new
  * orders 60 minutes before its time; once the final cutoff passes, the
  * open set becomes tomorrow's three runs. Orders cluster inside a run
- * by the block letter parsed from the delivery unit (A-12 -> block A).
+ * by the community phase of the delivery lot (Phase 1 Lot 9 -> Phase 1).
  *
  * Every method takes "now" as an argument so the rules are pure and
  * unit-testable at any frozen moment.

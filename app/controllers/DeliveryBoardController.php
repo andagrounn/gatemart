@@ -11,8 +11,8 @@ use App\Models\Order;
 
 /**
  * The Delivery Board: today's (or, after the final cutoff, tomorrow's)
- * three runs with live block-cluster counts. Counts only - no names,
- * no unit numbers.
+ * three runs with live phase-cluster counts. Counts only - no names,
+ * no lot numbers.
  */
 class DeliveryBoardController extends Controller
 {

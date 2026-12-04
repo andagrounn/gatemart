@@ -6,7 +6,7 @@
             <h1>Shop Fresh,<br>Live Irie</h1>
             <p class="fs-5 mt-3 mb-4" style="max-width: 28rem;">
                 Yard favourites and everyday groceries from your community's own
-                supermarket — delivered straight to your unit, no leaving the gate.
+                supermarket — delivered straight to your lot, no leaving the gate.
             </p>
             <a class="btn btn-gm btn-lg" href="<?= e(url('/products')) ?>">
                 Shop now <i class="bi bi-arrow-right"></i>
@@ -24,7 +24,7 @@
     <div class="row text-center g-4 justify-content-center">
         <div class="col-6 col-md-2">
             <div class="gm-feature-icon mb-2"><i class="bi bi-truck"></i></div>
-            <div><small>Delivered to<br>your unit</small></div>
+            <div><small>Delivered to<br>your lot</small></div>
         </div>
         <div class="col-6 col-md-2">
             <div class="gm-feature-icon mb-2"><i class="bi bi-basket2"></i></div>
@@ -128,7 +128,7 @@
         <div class="col-lg-7 p-4 p-lg-5">
             <p class="gm-section-tag mb-2">New here?</p>
             <h2 class="h1">Fresh, quick,<br>irresistible.</h2>
-            <p class="fs-5 mb-4">Register with your unit number and your first basket can be
+            <p class="fs-5 mb-4">Register with your community lot and your first basket can be
                 at your door today.</p>
             <a class="btn btn-gm btn-gm-green btn-lg" href="<?= e(url('/register')) ?>">
                 Create your account

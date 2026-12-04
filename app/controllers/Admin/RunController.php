@@ -11,7 +11,7 @@ use App\Models\Order;
 
 /**
  * Run manifest: the staff delivery sheet for one run, orders grouped
- * by block so a single trip serves each cluster.
+ * by phase so a single trip serves each cluster.
  */
 class RunController extends Controller
 {

@@ -23,7 +23,8 @@ vanilla JavaScript + Fetch API · PHPMailer (SMTP) · Dompdf · Docker
 | Orders | Resident history + cancel (pending only, restores stock); admin status pipeline pending → delivered |
 | **Enhancement 2** | Downloadable **PDF receipt** per order (Dompdf), ownership-checked |
 | **Bonus enhancement** | Admin dashboard: order count, revenue (excl. cancelled), pending deliveries, low-stock list |
-| **Delivery clustering** | Three fixed daily runs (11 am / 3 pm / 6 pm, cutoff 60 min before); orders cluster by block parsed from the unit (`A-12` → Block A); residents pick a run at checkout with **live neighbour counts**; gamified **Delivery Board** (`/delivery-board`) with Fetch-polled block clusters and cutoff countdown; cart nudge banner; admin **run manifest** grouped by block (`/admin/runs`) |
+| **Closed community** | Registration is gated on a **lot registry** (`lots` table): residents claim a real, unclaimed lot — one household per lot. Admin manages the registry at `/admin/lots`. The lot ("Phase N Lot M") flows through profile, checkout, orders, receipts and emails. |
+| **Delivery clustering** | Three fixed daily runs (11 am / 3 pm / 6 pm, cutoff 60 min before); orders deliver to the resident's **own lot** and cluster by **Phase**; residents pick a run at checkout with **live neighbour counts**; gamified **Delivery Board** (`/delivery-board`) with Fetch-polled phase clusters and cutoff countdown; cart nudge banner; admin **run manifest** grouped by phase (`/admin/runs`) |
 | Email | Welcome email on registration + order confirmation email (and status-update emails) via authenticated SMTP (PHPMailer) |
 | Security | PDO prepared statements everywhere, CSRF tokens on every state change, output escaping, POST-only mutations, MIME-sniffed uploads with server-controlled names, PHP execution disabled in `uploads/`, production-safe error pages |
 
@@ -55,11 +56,15 @@ php -S localhost:8080 -t public dev-router.php
 
 ## Demonstration accounts
 
-| Role | Email | Password |
-|---|---|---|
-| Administrator | `admin@gatemart.test` | `Admin123!` |
-| Resident | `keisha@gatemart.test` | `Password123!` |
-| Resident | `dwayne@gatemart.test` | `Password123!` |
+| Role | Email | Password | Lot |
+|---|---|---|---|
+| Administrator | `admin@gatemart.test` | `Admin123!` | — |
+| Resident | `keisha@gatemart.test` | `Password123!` | Phase 1 Lot 12 |
+| Resident | `dwayne@gatemart.test` | `Password123!` | Phase 3 Lot 7 |
+| Resident | `marcia@gatemart.test` | `Password123!` | Phase 1 Lot 3 |
+
+Registration is **closed**: new accounts must claim an unclaimed lot from the
+registry (Phase 1–3, Lots 1–15 are seeded). Admins manage lots at `/admin/lots`.
 
 ## Running the tests
 
@@ -88,21 +93,20 @@ The app is host-agnostic: every credential and host value comes from `.env`
 MySQL/MariaDB database loaded from `database/init.sql`, and SMTP credentials
 that allow outbound mail. Set `APP_ENV=production` to disable error detail.
 
-## Upgrading an existing database
+## Database notes
 
-Databases created before the delivery-runs feature need one statement
-(`database/init.sql` already includes the columns for fresh installs):
-
-```sql
-ALTER TABLE orders
-  ADD COLUMN delivery_date DATE NULL AFTER delivery_notes,
-  ADD COLUMN delivery_slot ENUM('11:00','15:00','18:00') NULL AFTER delivery_date;
-```
-
-Delivery cutoffs follow `APP_TIMEZONE` (default `America/Jamaica`).
+`database/init.sql` recreates the full schema (including the `lots` registry)
+and seeds demo data — re-import it to reset to a clean demo state. The lot
+registry is a greenfield reset; there is no in-place migration from the older
+free-text "unit" column. Delivery cutoffs follow `APP_TIMEZONE` (default
+`America/Jamaica`).
 
 ## Known limitations
 
 - Payment is collected on delivery — no online payment gateway (out of scope).
 - Single store per deployment (no multi-vendor marketplace).
 - Order status emails are best-effort: a mail outage never blocks the order.
+- **Closed registration verifies a valid, unclaimed lot — not identity.** Anyone
+  who knows the community's phase/lot scheme could claim an empty lot. True
+  identity proof would need per-lot invite codes or admin-created accounts
+  (planned hardening). WhatsApp notifications are also deferred to after launch.
