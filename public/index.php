@@ -7,6 +7,7 @@ declare(strict_types=1);
  */
 
 use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\LotController as AdminLotController;
 use App\Controllers\Admin\OrderController as AdminOrderController;
 use App\Controllers\Admin\RunController as AdminRunController;
 use App\Controllers\Admin\ProductController as AdminProductController;
@@ -68,6 +69,10 @@ $router->get('/orders/{id}/receipt', [ReceiptController::class, 'download']);
 
 // Admin: dashboard
 $router->get('/admin', [DashboardController::class, 'index']);
+
+// Admin: lot registry
+$router->get('/admin/lots', [AdminLotController::class, 'index']);
+$router->post('/admin/lots', [AdminLotController::class, 'store']);
 
 // Admin: run manifests
 $router->get('/admin/runs', [AdminRunController::class, 'index']);
