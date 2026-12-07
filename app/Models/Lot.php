@@ -65,7 +65,7 @@ class Lot extends Model
         );
     }
 
-    /** True if a (phase, lot_number) already exists — for duplicate checks. */
+    /** True if a (phase, lot_number) already exists, for duplicate checks. */
     public static function exists(int $phase, int $lotNumber): bool
     {
         return self::fetchOne(

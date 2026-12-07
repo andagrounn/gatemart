@@ -10,7 +10,7 @@
             <i class="bi bi-truck text-success"></i>
             Delivery run: <strong><?= e((new DateTimeImmutable($order['delivery_date']))->format('D, M j')) ?>
             at <?= e(\App\Core\DeliveryRuns::slotLabel($order['delivery_slot'])) ?></strong>
-            — <?= e(\App\Core\DeliveryRuns::phaseLabel((int) $order['delivery_phase'])) ?> cluster
+            in the <?= e(\App\Core\DeliveryRuns::phaseLabel((int) $order['delivery_phase'])) ?> cluster
         </p>
     <?php endif; ?>
     <p class="text-muted">A confirmation email is on its way. Total: <strong>$<?= number_format((float) $order['total_amount'], 2) ?></strong></p>

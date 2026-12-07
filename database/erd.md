@@ -1,4 +1,4 @@
-# GateMart — Entity Relationship Diagram
+# GateMart: Entity Relationship Diagram
 
 ```mermaid
 erDiagram

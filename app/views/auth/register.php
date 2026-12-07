@@ -4,7 +4,7 @@
             <div class="card-body p-4 p-lg-5">
                 <p class="gm-section-tag mb-1 text-center">Join the community store</p>
                 <h1 class="h2 mb-2 text-center">Create Your Account</h1>
-                <p class="text-muted text-center">Residents only — your lot is where we deliver.</p>
+                <p class="text-muted text-center">Residents only, your lot is where we deliver.</p>
 
                 <form method="post" action="<?= e(url('/register')) ?>" novalidate>
                     <input type="hidden" name="csrf_token" value="<?= e(\App\Core\Csrf::token()) ?>">
@@ -50,7 +50,7 @@
                             <?php if (isset($errors['lot_id'])): ?>
                                 <div class="invalid-feedback"><?= e($errors['lot_id']) ?></div>
                             <?php else: ?>
-                                <div class="form-text">Only unclaimed community lots are listed — one account per lot.</div>
+                                <div class="form-text">Only unclaimed community lots are listed, one account per lot.</div>
                             <?php endif; ?>
                         </div>
                         <div class="col-sm-6 mb-3">

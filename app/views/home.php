@@ -6,7 +6,7 @@
             <h1>Shop Fresh,<br>Live Irie</h1>
             <p class="fs-5 mt-3 mb-4" style="max-width: 28rem;">
                 Yard favourites and everyday groceries from your community's own
-                supermarket — delivered straight to your lot, no leaving the gate.
+                supermarket delivered straight to your lot, no leaving the community.
             </p>
             <a class="btn btn-gm btn-lg" href="<?= e(url('/products')) ?>">
                 Shop now <i class="bi bi-arrow-right"></i>
@@ -106,7 +106,7 @@
                         <i class="bi bi-truck display-5"></i>
                         <h3 class="h5 mt-3">Track your order</h3>
                         <p class="mb-0 small">Follow every order from packed to out-for-delivery to your
-                            doorstep — with email updates.</p>
+                            doorstep, with email updates.</p>
                     </div>
                 </div>
                 <div class="col-md-4">

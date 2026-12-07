@@ -24,7 +24,7 @@ class CheckoutController extends Controller
         }
 
         if (Cart::items() === []) {
-            flash('warning', 'Your cart is empty — add something first.');
+            flash('warning', 'Your cart is empty, add something first.');
             redirect('/products');
         }
 
@@ -96,7 +96,7 @@ class CheckoutController extends Controller
             }
         }
         if (!$isOpenRun) {
-            $errors['delivery_slot'] = 'That delivery run just closed — please pick another run.';
+            $errors['delivery_slot'] = 'That delivery run just closed, please pick another run.';
         }
 
         if ($errors !== []) {
@@ -175,7 +175,7 @@ class CheckoutController extends Controller
             . (!empty($order['delivery_slot'])
                 ? '<p>Delivery run: <strong>'
                     . e((new \DateTimeImmutable($order['delivery_date']))->format('D, M j')) . ' at '
-                    . e(DeliveryRuns::slotLabel($order['delivery_slot'])) . '</strong> — your order rides with the '
+                    . e(DeliveryRuns::slotLabel($order['delivery_slot'])) . '</strong>, your order rides with the '
                     . e(DeliveryRuns::phaseLabel((int) $order['delivery_phase'])) . ' cluster.</p>'
                 : '')
             . '<table border="0" cellpadding="6" style="border-collapse:collapse">'

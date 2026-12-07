@@ -9,7 +9,7 @@ $nextClusters = \App\Models\Order::runClusters($nextRun['date'], $nextRun['slot'
         <i class="bi bi-truck"></i>
         Next run: <strong><?= e((new DateTimeImmutable($nextRun['date']))->format('D, M j')) ?>
         at <?= e(\App\Core\DeliveryRuns::slotLabel($nextRun['slot'])) ?></strong>
-        — <?= (int) $nextClusters['total'] ?> order<?= $nextClusters['total'] === 1 ? '' : 's' ?>
+        with <?= (int) $nextClusters['total'] ?> order<?= $nextClusters['total'] === 1 ? '' : 's' ?>
         in <?= count($nextClusters['phases']) ?> phase<?= count($nextClusters['phases']) === 1 ? '' : 's' ?>
     </span>
     <a class="btn btn-gm btn-sm" href="<?= e(url('/admin/runs?date=' . $nextRun['date'] . '&slot=' . $nextRun['slot'])) ?>">
@@ -82,7 +82,7 @@ $nextClusters = \App\Models\Order::runClusters($nextRun['date'], $nextRun['slot'
                         <?php foreach ($recent as $order): ?>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 <a class="text-decoration-none" href="<?= e(url('/admin/orders/' . (int) $order['id'])) ?>">
-                                    #<?= (int) $order['id'] ?> — <?= e($order['customer_name']) ?>
+                                    #<?= (int) $order['id'] ?>: <?= e($order['customer_name']) ?>
                                 </a>
                                 <span>
                                     $<?= number_format((float) $order['total_amount'], 2) ?>

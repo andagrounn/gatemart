@@ -27,7 +27,7 @@
     <table width="100%">
         <tr>
             <td>
-                <strong>Receipt — Order #<?= (int) $order['id'] ?></strong><br>
+                <strong>Receipt, Order #<?= (int) $order['id'] ?></strong><br>
                 <span class="muted">Placed: <?= e(date('F j, Y g:ia', strtotime($order['created_at']))) ?></span><br>
                 <span class="status"><?= e(ucfirst(str_replace('_', ' ', $order['status']))) ?></span>
             </td>
@@ -70,7 +70,7 @@
     </table>
 
     <div class="footer muted">
-        GateMart — community online supermarket. Questions? Reply to your order
+        GateMart, community online supermarket. Questions? Reply to your order
         confirmation email or visit the store office.
     </div>
 </body>

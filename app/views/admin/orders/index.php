@@ -46,7 +46,7 @@
                                 <?= e(\App\Core\DeliveryRuns::slotLabel($order['delivery_slot'])) ?>
                                 <span class="badge text-bg-light"><?= e(\App\Core\DeliveryRuns::phaseLabel((int) $order['delivery_phase'])) ?></span>
                             <?php else: ?>
-                                <span class="text-muted">—</span>
+                                <span class="text-muted">None</span>
                             <?php endif; ?>
                         </td>
                         <td class="text-end"><?= (int) $order['item_count'] ?></td>

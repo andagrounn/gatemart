@@ -1,4 +1,4 @@
-# Task and Contribution Record — GateMart
+# Task and Contribution Record: GateMart
 
 Solo submission: all tasks below were carried out by **Rashidi Brown**.
 

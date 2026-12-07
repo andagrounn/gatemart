@@ -46,7 +46,7 @@ class User extends Model
             // A race can slip a duplicate past the pre-checks; the UNIQUE
             // keys on email/lot_id catch it. Surface it as a friendly error.
             if ($e->getCode() === '23000') {
-                throw new \RuntimeException('That lot or email was just taken — please try again.');
+                throw new \RuntimeException('That lot or email was just taken, please try again.');
             }
             throw $e;
         }

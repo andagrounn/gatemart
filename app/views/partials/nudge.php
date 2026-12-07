@@ -15,10 +15,10 @@ $nudgeTime = $nudgeMinutes >= 60
 <div class="gm-nudge alert alert-warning alert-dismissible fade show mb-4" role="status">
     <i class="bi bi-cart-check"></i>
     <?php if ($nudgeIsToday): ?>
-        Your basket is waiting — check out in the next <strong><?= e($nudgeTime) ?></strong>
+        Your basket is waiting, check out in the next <strong><?= e($nudgeTime) ?></strong>
         to make <strong>today's <?= e($nudgeLabel) ?> run</strong> with your neighbours.
     <?php else: ?>
-        Today's runs are done — order now to make <strong>tomorrow's <?= e($nudgeLabel) ?> run</strong>.
+        Today's runs are done, order now to make <strong>tomorrow's <?= e($nudgeLabel) ?> run</strong>.
     <?php endif; ?>
     <a href="<?= e(url('/checkout')) ?>" class="btn btn-gm btn-sm ms-2">Checkout <i class="bi bi-arrow-right"></i></a>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss reminder"></button>

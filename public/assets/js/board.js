@@ -50,7 +50,7 @@
                 const phases = panel.querySelector('[data-phases]');
                 phases.innerHTML = run.phases.length
                     ? run.phases.map(phaseChip).join('')
-                    : '<span class="text-muted">No orders yet — be the first on this run!</span>';
+                    : '<span class="text-muted">No orders yet, be the first on this run!</span>';
             });
 
             if (countdown) {

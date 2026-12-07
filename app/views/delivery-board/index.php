@@ -3,8 +3,8 @@
         <p class="gm-section-tag mb-1">Ride together, save together</p>
         <h1>Delivery Board</h1>
         <p class="fs-5 mb-1">
-            <?= $is_today ? "Today's runs" : 'Today\'s deliveries are done — showing <strong>tomorrow\'s</strong> runs' ?>
-            — orders from the same phase deliver together.
+            <?= $is_today ? "Today's runs." : 'Today\'s deliveries are done, showing <strong>tomorrow\'s</strong> runs.' ?>
+            Orders from the same phase deliver together.
         </p>
         <p class="mb-0 fs-5">
             <i class="bi bi-stopwatch text-danger"></i>
@@ -33,7 +33,7 @@
                 </p>
                 <div class="d-flex flex-wrap gap-2" data-phases>
                     <?php if ($run['phases'] === []): ?>
-                        <span class="text-muted" data-empty>No orders yet — be the first on this run!</span>
+                        <span class="text-muted" data-empty>No orders yet, be the first on this run!</span>
                     <?php endif; ?>
                     <?php foreach ($run['phases'] as $phaseChip): ?>
                         <span class="gm-block-chip <?= $phaseChip['phase'] === $viewer_phase ? 'gm-block-mine' : '' ?>">

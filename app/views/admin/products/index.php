@@ -8,7 +8,7 @@
 <?php if ($products === []): ?>
     <div class="text-center py-5 text-muted">
         <i class="bi bi-box display-3"></i>
-        <p class="lead mt-3">No products yet — add your first one.</p>
+        <p class="lead mt-3">No products yet, add your first one.</p>
     </div>
 <?php else: ?>
     <div class="table-responsive">

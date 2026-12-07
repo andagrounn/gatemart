@@ -6,7 +6,7 @@
 --     admin@gatemart.test      / Admin123!      (administrator, no lot)
 --     keisha@gatemart.test     / Password123!   (resident, Phase 1 Lot 12)
 --     dwayne@gatemart.test     / Password123!   (resident, Phase 3 Lot 7)
---   (plus marcia, andre, tamara, kevin — see the users seed)
+--   (plus marcia, andre, tamara, kevin; see the users seed)
 -- ============================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
@@ -145,7 +145,7 @@ INSERT INTO products (category_id, name, description, price, stock_qty) VALUES
 (1, 'Tomatoes (1 lb)',             'Vine-ripened salad tomatoes.',                         250.00, 45),
 (1, 'Callaloo (bundle)',           'Fresh callaloo, washed and bundled.',                  180.00, 30),
 (1, 'Yellow Yam (2 lb)',           'Hearty yellow yam cuts.',                              400.00, 25),
-(1, 'Scotch Bonnet Peppers (1/4 lb)', 'Hot and aromatic — handle with care.',              150.00, 40),
+(1, 'Scotch Bonnet Peppers (1/4 lb)', 'Hot and aromatic, handle with care.',               150.00, 40),
 (2, 'Chicken Leg Quarters (5 lb)', 'Family pack of chicken leg quarters.',                1100.00, 35),
 (2, 'Snapper Fish (1 lb)',         'Fresh snapper, cleaned and scaled.',                   950.00, 20),
 (2, 'Oxtail (1 lb)',               'Premium oxtail cuts for Sunday dinner.',              1400.00, 15),
@@ -153,7 +153,7 @@ INSERT INTO products (category_id, name, description, price, stock_qty) VALUES
 (3, 'Large Eggs (dozen)',          'Grade A large eggs.',                                  600.00, 50),
 (3, 'Cheddar Cheese (250 g)',      'Tastee-style cheddar block.',                          700.00, 30),
 (4, 'Hard Dough Bread',            'Classic Jamaican hard dough loaf.',                    450.00, 40),
-(4, 'Spice Bun',                   'Sweet spice bun — pairs well with cheese.',            500.00, 25),
+(4, 'Spice Bun',                   'Sweet spice bun, pairs well with cheese.',             500.00, 25),
 (4, 'Coco Bread (2 pack)',         'Soft, buttery coco bread.',                            300.00, 35),
 (5, 'White Rice (2 kg)',           'Long grain white rice.',                               800.00, 70),
 (5, 'Red Kidney Beans (1 lb)',     'Dried red peas for rice and peas.',                    350.00, 55),

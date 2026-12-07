@@ -67,7 +67,7 @@ $claimed = count(array_filter($lots, static fn ($l) => $l['claimed_email'] !== n
                                         <?php endif; ?>
                                     </td>
                                     <td class="text-muted">
-                                        <?= $lot['claimed_name'] !== null ? e($lot['claimed_name']) . ' · ' . e($lot['claimed_email']) : '—' ?>
+                                        <?= $lot['claimed_name'] !== null ? e($lot['claimed_name']) . ' · ' . e($lot['claimed_email']) : 'Unclaimed' ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

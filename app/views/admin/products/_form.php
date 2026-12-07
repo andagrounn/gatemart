@@ -68,7 +68,7 @@ $value = static fn (string $field) => old($field, isset($product) ? (string) ($p
             <div class="mb-2">
                 <img src="<?= e(url('uploads/' . $product['image_filename'])) ?>" alt="Current image"
                      width="80" height="80" class="rounded object-fit-cover">
-                <span class="text-muted small ms-2">Current image — upload a new file to replace it.</span>
+                <span class="text-muted small ms-2">Current image, upload a new file to replace it.</span>
             </div>
         <?php endif; ?>
         <input type="file" class="form-control <?= isset($errors['image']) ? 'is-invalid' : '' ?>"

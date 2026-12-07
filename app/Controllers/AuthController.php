@@ -45,7 +45,7 @@ class AuthController extends Controller
 
         // The gate: only a real, unclaimed, active community lot lets you in.
         if (!isset($errors['lot_id']) && !Lot::isClaimable($lotId)) {
-            $errors['lot_id'] = 'That lot is not available — pick an unclaimed community lot.';
+            $errors['lot_id'] = 'That lot is not available, pick an unclaimed community lot.';
         }
 
         if ($errors !== []) {
@@ -93,7 +93,7 @@ class AuthController extends Controller
             . '<p><a href="' . e(url('/products')) . '">Start shopping</a></p>'
         );
 
-        flash('success', 'Your account was created. Welcome to the community store — please log in.');
+        flash('success', 'Your account was created. Welcome to the community store, please log in.');
         redirect('/login');
     }
 

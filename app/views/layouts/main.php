@@ -94,7 +94,7 @@ $csrf = class_exists(\App\Core\Csrf::class) ? \App\Core\Csrf::token() : '';
 <footer class="gm-footer py-4 mt-auto">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
         <span class="gm-footer-brand"><i class="bi bi-shop"></i> <?= $appName ?></span>
-        <span>Your community store — fresh, local, delivered to your gate.</span>
+        <span>Your community store, fresh, local, delivered to your gate.</span>
         <span class="text-secondary">CS334 Applied Web Programming</span>
     </div>
 </footer>

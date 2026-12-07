@@ -11,7 +11,7 @@ $oldSlot = old('delivery_slot', $openRuns[0]['slot']);
 <div class="mb-4">
     <h2 class="h5 mb-1">
         Choose your delivery run
-        <span class="text-muted fw-normal">— <?= $isToday ? 'today' : 'tomorrow, ' . e((new DateTimeImmutable($runDate))->format('M j')) ?></span>
+        <span class="text-muted fw-normal"><?= $isToday ? 'today' : 'tomorrow, ' . e((new DateTimeImmutable($runDate))->format('M j')) ?></span>
     </h2>
     <p class="text-muted small mb-3">Orders going to the same phase deliver together. Join your neighbours!</p>
 

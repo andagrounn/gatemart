@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <h1 class="h3 mb-0">
         Run manifest
-        <span class="text-muted fw-normal">— <?= e((new DateTimeImmutable($date))->format('D, M j')) ?>
+        <span class="text-muted fw-normal"><?= e((new DateTimeImmutable($date))->format('D, M j')) ?>
         at <?= e(\App\Core\DeliveryRuns::slotLabel($slot)) ?></span>
         <?php if ($isOpen): ?>
             <span class="badge text-bg-success">still open</span>
@@ -36,7 +36,7 @@
     <p class="text-muted">
         <strong><?= (int) $clusters['total'] ?></strong> order<?= $clusters['total'] === 1 ? '' : 's' ?>
         across <strong><?= count($clusters['phases']) ?></strong>
-        phase<?= count($clusters['phases']) === 1 ? '' : 's' ?> — one trip per phase.
+        phase<?= count($clusters['phases']) === 1 ? '' : 's' ?>, one trip per phase.
     </p>
 
     <?php foreach ($clusters['phases'] as $phase => $orders): ?>
